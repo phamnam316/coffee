@@ -375,7 +375,7 @@
                         <div class="absolute top-4 left-4 bg-terracotta text-kraft font-display font-bold text-xs px-3.5 py-1.5 rounded-full neo-box-sm">
                             ⚡ Chuẩn Đắng / Tỉnh Táo Tức Thì
                         </div>
-                        <div class="absolute bottom-4 right-4 bg-accentYellow text-robusta font-display font-extrabold text-xl px-4 py-1.5 rounded-xl neo-box-sm">
+                        <div id="price-den" class="absolute bottom-4 right-4 bg-accentYellow text-robusta font-display font-extrabold text-xl px-4 py-1.5 rounded-xl neo-box-sm">
                             15.000 VNĐ
                         </div>
                     </div>
@@ -393,11 +393,11 @@
                             <div class="flex items-center gap-2 mb-2">
                                 <span class="text-xs font-bold text-robusta uppercase mr-1">Size:</span>
                                 <label class="cursor-pointer">
-                                    <input type="radio" name="size-den" value="S" checked class="peer sr-only">
+                                    <input type="radio" name="size-den" value="S" checked onchange="updatePriceBadge('den-dam-gu', 'size-den', 'price-den')" class="peer sr-only">
                                     <span class="inline-block px-3 py-1.5 rounded-lg border-2 border-robusta text-xs font-bold text-robusta peer-checked:bg-robusta peer-checked:text-kraft transition-colors">S</span>
                                 </label>
                                 <label class="cursor-pointer">
-                                    <input type="radio" name="size-den" value="M" class="peer sr-only">
+                                    <input type="radio" name="size-den" value="M" onchange="updatePriceBadge('den-dam-gu', 'size-den', 'price-den')" class="peer sr-only">
                                     <span class="inline-block px-3 py-1.5 rounded-lg border-2 border-robusta text-xs font-bold text-robusta peer-checked:bg-robusta peer-checked:text-kraft transition-colors">M</span>
                                 </label>
                             </div>
@@ -427,7 +427,7 @@
                         <div class="absolute top-4 left-4 bg-accentYellow text-robusta font-display font-bold text-xs px-3.5 py-1.5 rounded-full neo-box-sm">
                             🔥 Best Seller Gen Z
                         </div>
-                        <div class="absolute bottom-4 right-4 bg-terracotta text-kraft font-display font-extrabold text-xl px-4 py-1.5 rounded-xl neo-box-sm">
+                        <div id="price-sua" class="absolute bottom-4 right-4 bg-terracotta text-kraft font-display font-extrabold text-xl px-4 py-1.5 rounded-xl neo-box-sm">
                             18.000 VNĐ
                         </div>
                     </div>
@@ -445,11 +445,11 @@
                             <div class="flex items-center gap-2 mb-2">
                                 <span class="text-xs font-bold text-robusta uppercase mr-1">Size:</span>
                                 <label class="cursor-pointer">
-                                    <input type="radio" name="size-sua" value="S" checked class="peer sr-only">
+                                    <input type="radio" name="size-sua" value="S" checked onchange="updatePriceBadge('sua-sai-gon', 'size-sua', 'price-sua')" class="peer sr-only">
                                     <span class="inline-block px-3 py-1.5 rounded-lg border-2 border-robusta text-xs font-bold text-robusta peer-checked:bg-robusta peer-checked:text-kraft transition-colors">S</span>
                                 </label>
                                 <label class="cursor-pointer">
-                                    <input type="radio" name="size-sua" value="M" class="peer sr-only">
+                                    <input type="radio" name="size-sua" value="M" onchange="updatePriceBadge('sua-sai-gon', 'size-sua', 'price-sua')" class="peer sr-only">
                                     <span class="inline-block px-3 py-1.5 rounded-lg border-2 border-robusta text-xs font-bold text-robusta peer-checked:bg-robusta peer-checked:text-kraft transition-colors">M</span>
                                 </label>
                             </div>
@@ -661,7 +661,7 @@
                 id: 'den-dam-gu',
                 name: 'Cà Phê Đen Đậm Gu',
                 category: 'Đen đá không đường',
-                price: 15000,
+                priceBySize: { S: 15000, M: 22000 },
                 image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=400&q=80',
                 badge: 'Chuẩn Đắng Phin'
             },
@@ -669,11 +669,18 @@
                 id: 'sua-sai-gon',
                 name: 'Cà Phê Sữa ',
                 category: 'Sữa đá',
-                price: 18000,
+                priceBySize: { S: 18000, M: 25000 },
                 image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80',
                 badge: 'Best Seller Gen Z'
             }
         };
+
+        // Cập nhật giá hiển thị trên thẻ sản phẩm khi khách đổi Size
+        function updatePriceBadge(productId, sizeGroupName, badgeId) {
+            const size = document.querySelector(`input[name="${sizeGroupName}"]:checked`).value;
+            const price = PRODUCTS[productId].priceBySize[size];
+            document.getElementById(badgeId).textContent = new Intl.NumberFormat('vi-VN').format(price) + ' VNĐ';
+        }
 
         // Quản lý trạng thái Giỏ Hàng
         class CartApp {
@@ -747,6 +754,7 @@
                 const product = PRODUCTS[productId];
                 if (!product) return;
 
+                const price = product.priceBySize[size];
                 const cartId = `${productId}_${size}`;
                 const existingItem = this.cart.find(item => item.cartId === cartId);
                 if (existingItem) {
@@ -757,7 +765,7 @@
                         id: product.id,
                         name: product.name,
                         category: product.category,
-                        price: product.price,
+                        price,
                         image: product.image,
                         size,
                         quantity: 1,
