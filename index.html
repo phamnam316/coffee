@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RÕ MỘC - Cà Phê Robusta Mộc 100% | From Farm to Cup</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Space Grotesk (Neo-Brutalism Display) & Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,500&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Theme Customization -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        robusta: '#2B1810',  // Nâu đậm hạt Robusta rang
+                        terracotta: '#D04829', // Cam đất / Đỏ quả chín
+                        farmGreen: '#385E38',  // Xanh lá rẫy cà phê
+                        kraft: '#F4EBE1',     // Vàng kem/Giấy Kraft mộc
+                        kraftCard: '#FAF5EF', // Nền card nhạt
+                        accentYellow: '#FFD027', // Vàng sticker Gen Z
+                    },
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F4EBE1;
+            color: #2B1810;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EBE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2B1810;
+            border-radius: 4px;
+        }
+
+        /* Neo-Brutalism Custom Box Utility */
+        .neo-box {
+            border: 3px solid #2B1810;
+            box-shadow: 5px 5px 0px 0px #2B1810;
+        }
+
+        .neo-box-sm {
+            border: 2px solid #2B1810;
+            box-shadow: 3px 3px 0px 0px #2B1810;
+        }
+
+        .neo-btn {
+            border: 3px solid #2B1810;
+            box-shadow: 4px 4px 0px 0px #2B1810;
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .neo-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px 0px #2B1810;
+        }
+
+        .neo-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #2B1810;
+        }
+
+        /* Slide Drawer Animation */
+        .cart-drawer {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Continuous Ticker Animation */
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-ticker {
+            display: flex;
+            width: 200%;
+            animation: ticker 20s linear infinite;
+        }
+        .animate-ticker:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-kraft min-h-screen flex flex-col">
+
+    <!-- TOP ANNOUNCEMENT TICKER BANNER (GEN Z STYLE) -->
+    <div class="bg-accentYellow text-robusta border-b-3 border-robusta py-2 overflow-hidden font-display font-bold text-xs uppercase tracking-wider">
+        <div class="animate-ticker flex whitespace-nowrap gap-8">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-seedling text-farmGreen"></i> 100% ROBUSTA MỘC NGUYÊN BẢN</span>
+            <span>•</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-[#D04829] fa-fire"></i> KHÔNG BƠ - KHÔNG HƯƠNG LIỆU - KHÔNG PHỤ GIA</span>
+            <span>•</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-truck-fast"></i> TỰ TRỒNG - TỰ RANG - TỰ PHA TOÀN QUỐC</span>
+            <span>•</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-mug-hot"></i> CHUẨN GU CÀ PHÊ PHIN VIỆT NAM</span>
+            <span>•</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-seedling text-farmGreen"></i> 100% ROBUSTA MỘC NGUYÊN BẢN</span>
+            <span>•</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-[#D04829] fa-fire"></i> KHÔNG BƠ - KHÔNG HƯƠNG LIỆU - KHÔNG PHỤ GIA</span>
+            <span>•</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-truck-fast"></i> TỰ TRỒNG - TỰ RANG - TỰ PHA TOÀN QUỐC</span>
+            <span>•</span>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-kraft border-b-3 border-robusta">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-terracotta text-kraft flex items-center justify-center font-display font-black text-2xl neo-box-sm transform -rotate-3 group-hover:rotate-0 transition-transform">
+                        R
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-2xl tracking-tight text-robusta leading-none">
+                            RÕ MỘC
+                        </span>
+                        <span class="text-[11px] font-bold tracking-widest text-terracotta uppercase mt-0.5">Robusta 100%</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8 font-display font-bold text-sm uppercase text-robusta">
+                    <a href="#story" class="hover:text-terracotta transition-colors underline-offset-4 hover:underline">Hành Trình Mộc</a>
+                    <a href="#menu" class="hover:text-terracotta transition-colors underline-offset-4 hover:underline">Menu Đậm Gu</a>
+                    <a href="#farm" class="hover:text-terracotta transition-colors underline-offset-4 hover:underline">Góc Nông Dân</a>
+                </nav>
+
+                <!-- Actions: Cart Button -->
+                <div class="flex items-center gap-4">
+                    <button id="openCartBtn" class="neo-btn bg-accentYellow px-4 py-2.5 rounded-xl font-display font-bold text-sm text-robusta flex items-center gap-2 relative">
+                        <i class="fa-solid fa-basket-shopping text-base"></i>
+                        <span class="hidden sm:inline uppercase">Giỏ Hàng</span>
+                        <!-- Cart Items Badge -->
+                        <span id="cartBadge" class="bg-terracotta text-kraft text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-robusta -mr-1">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle Button -->
+                    <button id="mobileMenuToggle" class="md:hidden p-2 rounded-xl border-2 border-robusta bg-white text-robusta">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobileMenu" class="hidden md:hidden border-t-2 border-robusta py-4 space-y-2 bg-kraft">
+                <a href="#story" class="block px-4 py-2 font-display font-bold uppercase hover:bg-terracotta hover:text-kraft rounded-lg">Hành Trình Mộc</a>
+                <a href="#menu" class="block px-4 py-2 font-display font-bold uppercase hover:bg-terracotta hover:text-kraft rounded-lg">Menu Đậm Gu</a>
+                <a href="#farm" class="block px-4 py-2 font-display font-bold uppercase hover:bg-terracotta hover:text-kraft rounded-lg">Góc Nông Dân</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section class="relative bg-kraft py-16 lg:py-24 overflow-hidden border-b-3 border-robusta">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Text -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Gen Z Badge Tag -->
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-farmGreen text-kraft font-display font-bold text-xs uppercase neo-box-sm">
+                            <i class="fa-solid fa-leaf text-accentYellow"></i> Từ Rẫy Tây Nguyên Đến Ly Phin Nóng
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold text-robusta leading-none tracking-tight">
+                            ĐẬM CHẤT VIỆT<br>
+                            <span class="text-terracotta underline decoration-wavy decoration-accentYellow">MỘC 100%</span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl font-medium text-robusta leading-relaxed max-w-2xl bg-white/70 p-4 rounded-2xl border-2 border-robusta">
+                            Chỉ chọn trái chín đỏ 100%. <strong class="text-terracotta">Tự trồng - Tự rang - Tự pha.</strong> Tuyệt đối không hương liệu, không độn bơ ngô. Giữ trọn vị đắng đằm, thơm nồng quyến rũ của hạt Robusta đất đỏ.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <a href="#menu" class="neo-btn bg-terracotta text-kraft font-display font-bold text-lg px-8 py-4 rounded-2xl flex items-center justify-center gap-3">
+                                Thử Gu Ngay <i class="fa-solid fa-arrow-down-long text-accentYellow"></i>
+                            </a>
+                            <a href="#story" class="neo-btn bg-white text-robusta font-display font-bold text-lg px-8 py-4 rounded-2xl flex items-center justify-center gap-3">
+                                Xem Hành Trình ☕
+                            </a>
+                        </div>
+
+                        <!-- Mini Badges -->
+                        <div class="grid grid-cols-3 gap-3 pt-6 border-t-2 border-robusta/20">
+                            <div class="neo-box-sm p-3 bg-accentYellow rounded-xl text-center">
+                                <span class="font-display font-extrabold text-2xl text-robusta block">100%</span>
+                                <span class="text-xs font-bold uppercase text-robusta">Trái Chín Cây</span>
+                            </div>
+                            <div class="neo-box-sm p-3 bg-farmGreen text-kraft rounded-xl text-center">
+                                <span class="font-display font-extrabold text-2xl text-accentYellow block">0%</span>
+                                <span class="text-xs font-bold uppercase">Hương Liệu</span>
+                            </div>
+                            <div class="neo-box-sm p-3 bg-terracotta text-kraft rounded-xl text-center">
+                                <span class="font-display font-extrabold text-2xl text-kraft block">100%</span>
+                                <span class="text-xs font-bold uppercase">Phin Việt</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Visual Collage -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <!-- Background Decor Box -->
+                            <div class="absolute inset-0 bg-accentYellow rounded-3xl neo-box transform rotate-3"></div>
+                            
+                            <!-- Main Hero Image: Authentic Vietnamese Dripping Phin Coffee -->
+                            <div class="relative rounded-3xl neo-box overflow-hidden bg-robusta transform -rotate-2 hover:rotate-0 transition-transform duration-300">
+                                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" 
+                                     alt="Cà phê phin truyền thống Rõ Mộc" 
+                                     class="w-full h-[400px] object-cover"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/800x800/2B1810/F4EBE1?text=Ca+Phe+Phin+Ro+Moc'">
+                                <div class="absolute bottom-4 left-4 right-4 bg-kraft p-3 rounded-xl neo-box-sm flex items-center justify-between">
+                                    <span class="font-display font-bold text-sm text-robusta">☕ Cà Phê Phin Tinh Tế</span>
+                                    <span class="bg-terracotta text-kraft font-bold text-xs px-2.5 py-1 rounded-md">100% Robusta</span>
+                                </div>
+                            </div>
+
+                            <!-- Floating Sticker Badge -->
+                            <div class="absolute -top-6 -right-6 bg-terracotta text-kraft font-display font-extrabold text-sm px-4 py-3 rounded-full neo-box transform rotate-12 animate-bounce">
+                                🍒 Hái Tay Chín 100%!
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FROM FARM TO CUP (STORYTIMELINE SECTION) -->
+        <section id="story" class="py-20 bg-kraftCard border-b-3 border-robusta">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="bg-terracotta text-kraft font-display font-bold text-xs px-4 py-1.5 rounded-full neo-box-sm uppercase tracking-wider">
+                        Quy Trình Khép Kín
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-robusta mt-4">
+                        HÀNH TRÌNH FROM FARM TO CUP
+                    </h2>
+                    <p class="text-robusta font-medium text-base sm:text-lg mt-3">
+                        Từng ly cà phê bạn uống là mồ hôi, tâm huyết và lời cam kết chất lượng tuyệt đối từ rẫy cà phê Tây Nguyên.
+                    </p>
+                </div>
+
+                <!-- 4 Steps Neo Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- BƯỚC 1 -->
+                    <div class="bg-white rounded-2xl p-6 neo-box flex flex-col justify-between group hover:-translate-y-2 transition-transform">
+                        <div>
+                            <div class="w-14 h-14 bg-farmGreen text-kraft rounded-2xl neo-box-sm flex items-center justify-center font-display font-black text-2xl mb-4 group-hover:bg-accentYellow group-hover:text-robusta transition-colors">
+                                🌿
+                            </div>
+                            <span class="text-xs font-bold uppercase text-farmGreen tracking-widest block mb-1">Bước 01</span>
+                            <h3 class="font-display font-extrabold text-xl text-robusta mb-2">Trồng & Chăm Sóc</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Vườn cà phê trồng tại Gia Lai. Chăm sóc thuận tự nhiên, hạn chế phân bón hóa học để hạt tích tụ hậu vị đằm nhất.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t-2 border-robusta/10 font-display font-bold text-xs text-robusta flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-terracotta"></i> Rẫy Tây Nguyên
+                        </div>
+                    </div>
+
+                    <!-- BƯỚC 2 -->
+                    <div class="bg-white rounded-2xl p-6 neo-box flex flex-col justify-between group hover:-translate-y-2 transition-transform">
+                        <div>
+                            <div class="w-14 h-14 bg-terracotta text-kraft rounded-2xl neo-box-sm flex items-center justify-center font-display font-black text-2xl mb-4 group-hover:bg-accentYellow group-hover:text-robusta transition-colors">
+                                🍒
+                            </div>
+                            <span class="text-xs font-bold uppercase text-terracotta tracking-widest block mb-1">Bước 02</span>
+                            <h3 class="font-display font-extrabold text-xl text-robusta mb-2">Hái Chín 100%</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Kiên quyết KHÔNG hái xanh, không hái tuốt. Chỉ lựa chọn từng chùm quả đỏ mọng đạt độ đường tối đa trên cành.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t-2 border-robusta/10 font-display font-bold text-xs text-robusta flex items-center gap-2">
+                            <i class="fa-solid fa-check text-farmGreen"></i> Tuyển chọn thủ công
+                        </div>
+                    </div>
+
+                    <!-- BƯỚC 3 -->
+                    <div class="bg-white rounded-2xl p-6 neo-box flex flex-col justify-between group hover:-translate-y-2 transition-transform">
+                        <div>
+                            <div class="w-14 h-14 bg-accentYellow text-robusta rounded-2xl neo-box-sm flex items-center justify-center font-display font-black text-2xl mb-4 group-hover:bg-terracotta group-hover:text-kraft transition-colors">
+                                🔥
+                            </div>
+                            <span class="text-xs font-bold uppercase text-robusta tracking-widest block mb-1">Bước 03</span>
+                            <h3 class="font-display font-extrabold text-xl text-robusta mb-2">Rang Mộc Nguyên Bản</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Hạt cà phê được rang profile đắng vừa - đậm vừa. Tuyệt đối không thêm bơ, không độn đậu hay gia vị hương liệu.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t-2 border-robusta/10 font-display font-bold text-xs text-robusta flex items-center gap-2">
+                            <i class="fa-solid fa-fire text-terracotta"></i> Khói rang thơm nồng
+                        </div>
+                    </div>
+
+                    <!-- BƯỚC 4 -->
+                    <div class="bg-white rounded-2xl p-6 neo-box flex flex-col justify-between group hover:-translate-y-2 transition-transform">
+                        <div>
+                            <div class="w-14 h-14 bg-robusta text-kraft rounded-2xl neo-box-sm flex items-center justify-center font-display font-black text-2xl mb-4 group-hover:bg-accentYellow group-hover:text-robusta transition-colors">
+                                ☕
+                            </div>
+                            <span class="text-xs font-bold uppercase text-terracotta tracking-widest block mb-1">Bước 04</span>
+                            <h3 class="font-display font-extrabold text-xl text-robusta mb-2">Pha Phin Đậm Vị</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Chiết xuất qua phin nhôm truyền thống. Từng giọt cà phê sánh đậm rơi chậm rãi, lưu giữ vị đắng thanh & hậu ngọt kéo dài.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t-2 border-robusta/10 font-display font-bold text-xs text-robusta flex items-center gap-2">
+                            <i class="fa-solid fa-heart text-terracotta"></i> Chuẩn Gu Người Việt
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU SẢN PHẨM (2 MÓN CHỦ ĐẠO) -->
+        <section id="menu" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="bg-accentYellow text-robusta font-display font-bold text-xs px-4 py-1.5 rounded-full neo-box-sm uppercase tracking-widest">
+                    Thực Đơn Tinh Gọn
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-robusta mt-3">
+                    2 MÓN ĐẬM GU TỈNH TÁO
+                </h2>
+                <p class="text-robusta font-medium text-sm sm:text-base mt-2">
+                    Tập trung hoàn hảo vào chất lượng. Không bán miên man, chỉ bán 2 vị cà phê Việt Nam kinh điển nhất.
+                </p>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+                
+                <!-- CARD 1: Cà Phê Đen Đậm Gu -->
+                <div class="bg-white rounded-3xl neo-box overflow-hidden flex flex-col justify-between group hover:-translate-y-1 transition-transform">
+                    <div class="relative h-72 overflow-hidden bg-[#F9F9F5] border-b-3 border-robusta flex items-center justify-center p-6">
+                        <img src="img_cf_đen.png"
+                             alt="Cà Phê Đen Đậm Gu"
+                             class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/2B1810/F4EBE1?text=Ca+Phe+Den+Dam+Gu'">
+                        
+                        <!-- Gen Z Sticker Badge -->
+                        <div class="absolute top-4 left-4 bg-terracotta text-kraft font-display font-bold text-xs px-3.5 py-1.5 rounded-full neo-box-sm">
+                            ⚡ Chuẩn Đắng / Tỉnh Táo Tức Thì
+                        </div>
+                        <div class="absolute bottom-4 right-4 bg-accentYellow text-robusta font-display font-extrabold text-xl px-4 py-1.5 rounded-xl neo-box-sm">
+                            15.000 VNĐ
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-robusta mb-3">
+                                Cà Phê Đen Đậm Gu
+                            </h3>
+                            <p class="text-gray-700 text-sm leading-relaxed mb-6 font-medium">
+                                Robusta Mộc hái chín 100%, pha phin truyền thống. Đắng đằm sâu lắng, thơm nồng đượm khói rang mộc, hậu vị ngọt tự nhiên của quả cà phê chín cây.
+                            </p>
+
+                            <!-- Size Selector -->
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-bold text-robusta uppercase mr-1">Size:</span>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="size-den" value="S" checked class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg border-2 border-robusta text-xs font-bold text-robusta peer-checked:bg-robusta peer-checked:text-kraft transition-colors">S</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="size-den" value="M" class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg border-2 border-robusta text-xs font-bold text-robusta peer-checked:bg-robusta peer-checked:text-kraft transition-colors">M</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t-2 border-robusta/10 flex items-center justify-between gap-4">
+                            <span class="text-xs font-bold text-robusta flex items-center gap-1.5">
+                                <i class="fa-solid fa-mug-hot text-terracotta"></i> Đen Đá / Đen Nóng
+                            </span>
+                            <button onclick="cartApp.addToCart('den-dam-gu', document.querySelector('input[name=size-den]:checked').value)"
+                                    class="neo-btn bg-terracotta text-kraft font-display font-bold px-6 py-3 rounded-2xl flex items-center gap-2 text-sm uppercase">
+                                Chốt Đơn 🛒
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Cà Phê Sữa -->
+                <div class="bg-white rounded-3xl neo-box overflow-hidden flex flex-col justify-between group hover:-translate-y-1 transition-transform">
+                    <div class="relative h-72 overflow-hidden bg-white border-b-3 border-robusta flex items-center justify-center p-6">
+                        <img src="img_cf_sữa.jpg"
+                             alt="Cà Phê Sữa"
+                             class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/2B1810/F4EBE1?text=Ca+Phe+Sua+Sai+Gon'">
+                        
+                        <!-- Gen Z Sticker Badge -->
+                        <div class="absolute top-4 left-4 bg-accentYellow text-robusta font-display font-bold text-xs px-3.5 py-1.5 rounded-full neo-box-sm">
+                            🔥 Best Seller Gen Z
+                        </div>
+                        <div class="absolute bottom-4 right-4 bg-terracotta text-kraft font-display font-extrabold text-xl px-4 py-1.5 rounded-xl neo-box-sm">
+                            18.000 VNĐ
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-robusta mb-3">
+                                Cà Phê Sữa 
+                            </h3>
+                            <p class="text-gray-700 text-sm leading-relaxed mb-6 font-medium">
+                                Cốt cà phê Robusta Mộc sánh đậm hòa quyện cùng sữa đặc béo ngậy. Vị đắng ngọt cân bằng hoàn hảo, không bị ngọt gắt hay loãng đá.
+                            </p>
+
+                            <!-- Size Selector -->
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-bold text-robusta uppercase mr-1">Size:</span>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="size-sua" value="S" checked class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg border-2 border-robusta text-xs font-bold text-robusta peer-checked:bg-robusta peer-checked:text-kraft transition-colors">S</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="size-sua" value="M" class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg border-2 border-robusta text-xs font-bold text-robusta peer-checked:bg-robusta peer-checked:text-kraft transition-colors">M</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t-2 border-robusta/10 flex items-center justify-between gap-4">
+                            <span class="text-xs font-bold text-robusta flex items-center gap-1.5">
+                                <i class="fa-solid fa-glass-water text-terracotta"></i> Sữa Đá Chân Cao
+                            </span>
+                            <button onclick="cartApp.addToCart('sua-sai-gon', document.querySelector('input[name=size-sua]:checked').value)"
+                                    class="neo-btn bg-accentYellow text-robusta font-display font-bold px-6 py-3 rounded-2xl flex items-center gap-2 text-sm uppercase">
+                                Chốt Đơn 🛒
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GÓC NÔNG DÂN & BẰNG CHỨNG MỘC -->
+        <section id="farm" class="py-16 bg-farmGreen text-kraft border-y-3 border-robusta">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="bg-accentYellow text-robusta font-display font-bold text-xs px-3.5 py-1.5 rounded-full neo-box-sm uppercase">
+                            Góc Nông Dân
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-kraft leading-tight">
+                            "CHÚNG TÔI LÀM CÀ PHÊ BẰNG SỰ TỰ TRỌNG"
+                        </h2>
+                        <p class="text-kraft/90 text-base leading-relaxed font-medium">
+                            Không chạy theo lợi nhuận ngắn hạn để trộn đậu nành hay hóa chất tạo bọt. <strong>RÕ MỘC</strong> sinh ra với khát vọng lấy lại vị thế đúng nghĩa cho hạt Robusta Việt Nam: Đậm đà, sạch sẽ và nguyên bản 100%.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-4 pt-2">
+                            <div class="bg-kraft text-robusta p-4 rounded-2xl neo-box-sm">
+                                <i class="fa-solid fa-sun text-terracotta text-2xl mb-2"></i>
+                                <h4 class="font-display font-bold text-base">Phơi Giàn Nắng Tự Nhiên</h4>
+                                <p class="text-xs text-gray-700 mt-1">Giữ trọn hương vị nguyên sơ</p>
+                            </div>
+                            <div class="bg-kraft text-robusta p-4 rounded-2xl neo-box-sm">
+                                <i class="fa-solid fa-award text-farmGreen text-2xl mb-2"></i>
+                                <h4 class="font-display font-bold text-base">Rõ Nguồn Gốc 100%</h4>
+                                <p class="text-xs text-gray-700 mt-1">Minh bạch từ rẫy đến ly</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <div class="relative bg-kraft p-4 rounded-3xl neo-box transform rotate-1">
+                            <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Hạt cà phê chín đỏ trên cành" 
+                                 class="w-full h-80 object-cover rounded-2xl border-2 border-robusta"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/385E38/F4EBE1?text=Hat+Ca+Phe+Chin+Do'">
+                            <div class="mt-3 text-center font-display font-bold text-robusta text-sm">
+                                🍒 Quả cà phê Robusta chín mọng trên cành tại rẫy Gia Lai
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-robusta text-kraft py-12 border-t-3 border-robusta">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 pb-8 border-b-2 border-kraft/20">
+                
+                <!-- Brand Info -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-terracotta text-kraft flex items-center justify-center font-display font-bold rounded-lg border-2 border-kraft">
+                            R
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-kraft">RÕ MỘC</span>
+                    </div>
+                    <p class="text-xs text-kraft/80 leading-relaxed font-medium">
+                        Cà Phê Robusta Mộc 100%. Tự trồng, tự thu hoạch chín cây, tự rang xay và tự pha chế. Chuẩn gu người Việt.
+                    </p>
+                </div>
+
+                <!-- Location & Contact -->
+                <div class="space-y-2 text-xs">
+                    <h4 class="font-display font-bold text-sm text-accentYellow uppercase mb-3">Rẫy & Cửa Hàng</h4>
+                    <p><i class="fa-solid fa-location-dot text-terracotta mr-2"></i> Rẫy: Xã Iachia, Huyện Iagrai, Tỉnh Gia Lai</p>
+                    <p><i class="fa-solid fa-store text-terracotta mr-2"></i> Cửa hàng: Q. Tân Bình, TP.HCM</p>
+                    <p><i class="fa-solid fa-phone text-terracotta mr-2"></i> Hotline đặt hàng: 0346 101 777</p>
+                </div>
+
+                <!-- Socials & Gen Z Vibes -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-sm text-accentYellow uppercase">Kết Nối Với Rõ Mộc</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-kraft text-robusta rounded-xl neo-box-sm flex items-center justify-center font-bold hover:bg-terracotta hover:text-kraft transition-colors">
+                            <i class="fa-brands fa-tiktok text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-kraft text-robusta rounded-xl neo-box-sm flex items-center justify-center font-bold hover:bg-terracotta hover:text-kraft transition-colors">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-kraft text-robusta rounded-xl neo-box-sm flex items-center justify-center font-bold hover:bg-terracotta hover:text-kraft transition-colors">
+                            <i class="fa-brands fa-facebook text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-kraft/70 font-medium gap-4">
+                <p>© 2026 RÕ MỘC - Robusta 100%. All rights reserved.</p>
+                <p class="bg-terracotta/30 text-accentYellow px-3 py-1 rounded-full border border-terracotta">
+                    ⚡ Crafted for Gen Z Coffee Lovers
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR (SLIDE-IN DRAWER) -->
+    <div id="cartModal" class="fixed inset-0 z-50 pointer-events-none invisible">
+        <!-- Backdrop -->
+        <div id="cartBackdrop" class="absolute inset-0 bg-robusta/70 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-auto"></div>
+
+        <!-- Sidebar Content -->
+        <div id="cartDrawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-kraft border-l-3 border-robusta shadow-2xl flex flex-col z-10 transform translate-x-full pointer-events-auto">
+            
+            <!-- Cart Header -->
+            <div class="p-5 bg-terracotta text-kraft border-b-3 border-robusta flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-basket-shopping text-2xl text-accentYellow"></i>
+                    <h2 class="font-display text-xl font-extrabold uppercase">Giỏ Hàng Mộc</h2>
+                </div>
+                <button id="closeCartBtn" class="w-9 h-9 bg-kraft text-robusta rounded-xl neo-box-sm flex items-center justify-center font-bold hover:bg-accentYellow transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-5 space-y-4">
+                <!-- JavaScript renders items here -->
+            </div>
+
+            <!-- Cart Summary & Gen Z Form -->
+            <div class="p-5 bg-white border-t-3 border-robusta space-y-4">
+                <div class="flex items-center justify-between font-display font-extrabold text-lg text-robusta pb-2 border-b-2 border-robusta/20">
+                    <span>TỔNG TIỀN:</span>
+                    <span id="cartTotalPrice" class="text-terracotta text-2xl">0 VNĐ</span>
+                </div>
+
+                <!-- Gen Z Form -->
+                <form id="checkoutForm" class="space-y-3">
+                    <p class="font-display font-bold text-xs uppercase text-robusta tracking-wider">Thông Tin Nhận Cà Phê Nhanh</p>
+                    
+                    <div>
+                        <input type="text" id="custName" required placeholder="Tên bạn là gì? *" 
+                               class="w-full px-4 py-2.5 rounded-xl border-2 border-robusta bg-kraft text-sm font-bold text-robusta focus:outline-none focus:bg-white transition-all">
+                    </div>
+                    
+                    <div>
+                        <label for="custDate" class="text-[11px] font-bold text-robusta/70 uppercase ml-1">Ngày lấy *</label>
+                        <input type="date" id="custDate" required
+                               class="w-full px-4 py-2.5 rounded-xl border-2 border-robusta bg-kraft text-sm font-bold text-robusta focus:outline-none focus:bg-white transition-all">
+                    </div>
+
+                    <!-- Submit Order Button -->
+                    <button type="submit" id="submitOrderBtn" 
+                            class="neo-btn w-full py-3.5 px-4 rounded-xl bg-terracotta text-kraft font-display font-extrabold text-base uppercase transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                        🚀 Xác Nhận Đặt Hàng
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS POPUP MODAL -->
+    <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-robusta/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-kraft rounded-3xl p-8 max-w-sm w-full text-center neo-box transform scale-95 transition-transform duration-300 space-y-4">
+            <div class="w-16 h-16 bg-accentYellow text-robusta rounded-2xl neo-box-sm flex items-center justify-center text-3xl mx-auto">
+                🚀
+            </div>
+            <h3 class="font-display text-2xl font-extrabold text-robusta">ĐÃ NHẬN ĐƠN HÀNG!</h3>
+            <p class="text-robusta font-medium text-sm leading-relaxed">
+                Cảm ơn bạn đã lựa chọn <strong class="text-terracotta">RÕ MỘC</strong>. Cà phê mộc nguyên bản đang được chuẩn bị và sẽ sớm giao tới bạn!
+            </p>
+            <button onclick="cartApp.closeSuccessModal()" 
+                    class="neo-btn w-full py-3 rounded-2xl bg-terracotta text-kraft font-display font-bold text-sm uppercase">
+                Tuyệt Vời 👍
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-robusta text-kraft px-6 py-3 rounded-2xl neo-box-sm flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <span class="text-xl">☕</span>
+        <span id="toastMsg" class="font-display font-bold text-sm">Đã thêm vào giỏ hàng!</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // URL Web App của Google Apps Script (xem hướng dẫn deploy trong file google_apps_script.gs)
+        // Sau khi deploy, dán URL dạng https://script.google.com/macros/s/XXXXX/exec vào đây
+        const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyjQzOJCIpbmpKWzDuoJohJGdpj6XoDrhDPpLl8J8fNtBOIFwq9Wzs-58CXxMmL7gBL/exec';
+
+        // Dữ liệu sản phẩm chuẩn Robusta Mộc 100%
+        const PRODUCTS = {
+            'den-dam-gu': {
+                id: 'den-dam-gu',
+                name: 'Cà Phê Đen Đậm Gu',
+                category: 'Đen đá không đường',
+                price: 15000,
+                image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=400&q=80',
+                badge: 'Chuẩn Đắng Phin'
+            },
+            'sua-sai-gon': {
+                id: 'sua-sai-gon',
+                name: 'Cà Phê Sữa ',
+                category: 'Sữa đá',
+                price: 18000,
+                image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80',
+                badge: 'Best Seller Gen Z'
+            }
+        };
+
+        // Quản lý trạng thái Giỏ Hàng
+        class CartApp {
+            constructor() {
+                this.cart = JSON.parse(localStorage.getItem('ro_moc_cart')) || [];
+                
+                this.cartModal = document.getElementById('cartModal');
+                this.cartBackdrop = document.getElementById('cartBackdrop');
+                this.cartDrawer = document.getElementById('cartDrawer');
+                this.cartBadge = document.getElementById('cartBadge');
+                this.cartItemsContainer = document.getElementById('cartItemsContainer');
+                this.cartTotalPrice = document.getElementById('cartTotalPrice');
+                this.checkoutForm = document.getElementById('checkoutForm');
+                this.successModal = document.getElementById('successModal');
+
+                this.initEvents();
+                this.updateUI();
+                this.setDefaultPickupDate();
+            }
+
+            setDefaultPickupDate() {
+                const custDate = document.getElementById('custDate');
+                if (custDate && !custDate.value) {
+                    custDate.valueAsDate = new Date();
+                }
+            }
+
+            escapeHtml(str) {
+                return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            initEvents() {
+                document.getElementById('openCartBtn').addEventListener('click', () => this.openCart());
+                document.getElementById('closeCartBtn').addEventListener('click', () => this.closeCart());
+                this.cartBackdrop.addEventListener('click', () => this.closeCart());
+
+                // Toggle Mobile Nav Menu
+                document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+                    const menu = document.getElementById('mobileMenu');
+                    menu.classList.toggle('hidden');
+                });
+
+                this.checkoutForm.addEventListener('submit', (e) => this.handleCheckout(e));
+            }
+
+            saveStorage() {
+                localStorage.setItem('ro_moc_cart', JSON.stringify(this.cart));
+            }
+
+            formatVND(amount) {
+                return new Intl.NumberFormat('vi-VN').format(amount) + ' VNĐ';
+            }
+
+            openCart() {
+                this.cartModal.classList.remove('invisible');
+                setTimeout(() => {
+                    this.cartBackdrop.classList.remove('opacity-0');
+                    this.cartDrawer.classList.remove('translate-x-full');
+                }, 10);
+            }
+
+            closeCart() {
+                this.cartBackdrop.classList.add('opacity-0');
+                this.cartDrawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    this.cartModal.classList.add('invisible');
+                }, 300);
+            }
+
+            addToCart(productId, size = 'S') {
+                const product = PRODUCTS[productId];
+                if (!product) return;
+
+                const cartId = `${productId}_${size}`;
+                const existingItem = this.cart.find(item => item.cartId === cartId);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    this.cart.push({
+                        cartId,
+                        id: product.id,
+                        name: product.name,
+                        category: product.category,
+                        price: product.price,
+                        image: product.image,
+                        size,
+                        quantity: 1,
+                        note: ''
+                    });
+                }
+
+                this.saveStorage();
+                this.updateUI();
+                this.showToast(`Đã chốt thêm "${product.name}" (Size ${size})!`);
+            }
+
+            updateQuantity(cartId, delta) {
+                const item = this.cart.find(i => i.cartId === cartId);
+                if (!item) return;
+
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    this.cart = this.cart.filter(i => i.cartId !== cartId);
+                }
+
+                this.saveStorage();
+                this.updateUI();
+            }
+
+            removeItem(cartId) {
+                this.cart = this.cart.filter(i => i.cartId !== cartId);
+                this.saveStorage();
+                this.updateUI();
+            }
+
+            updateNote(cartId, note) {
+                const item = this.cart.find(i => i.cartId === cartId);
+                if (!item) return;
+                item.note = note;
+                this.saveStorage();
+            }
+
+            getTotal() {
+                return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            }
+
+            updateUI() {
+                const totalCount = this.cart.reduce((sum, item) => sum + item.quantity, 0);
+                this.cartBadge.textContent = totalCount;
+
+                if (this.cart.length === 0) {
+                    this.cartItemsContainer.innerHTML = `
+                        <div class="h-full flex flex-col items-center justify-center text-center p-8 text-robusta space-y-3">
+                            <div class="w-16 h-16 bg-accentYellow rounded-2xl neo-box-sm flex items-center justify-center text-3xl">
+                                ☕
+                            </div>
+                            <p class="font-display font-bold text-base">Giỏ hàng chưa có ly cà phê nào!</p>
+                            <p class="text-xs text-gray-600">Chọn ngay 1 ly Robusta mộc đậm gu bên dưới nha.</p>
+                        </div>
+                    `;
+                    document.getElementById('submitOrderBtn').disabled = true;
+                } else {
+                    document.getElementById('submitOrderBtn').disabled = false;
+                    this.cartItemsContainer.innerHTML = this.cart.map(item => `
+                        <div class="flex flex-col gap-2 p-3 bg-white rounded-2xl neo-box-sm">
+                            <div class="flex items-center gap-3">
+                                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border-2 border-robusta">
+
+                                <div class="flex-grow min-w-0">
+                                    <h4 class="font-display font-extrabold text-sm text-robusta truncate">
+                                        ${item.name} <span class="text-terracotta">(Size ${item.size})</span>
+                                    </h4>
+                                    <p class="text-xs text-terracotta font-extrabold mt-0.5">${this.formatVND(item.price)}</p>
+
+                                    <div class="flex items-center gap-2 mt-2">
+                                        <button onclick="cartApp.updateQuantity('${item.cartId}', -1)"
+                                                class="w-6 h-6 rounded-lg bg-kraft text-robusta border-2 border-robusta flex items-center justify-center font-black text-xs hover:bg-accentYellow transition-colors">
+                                            -
+                                        </button>
+                                        <span class="font-display font-bold text-xs w-4 text-center">${item.quantity}</span>
+                                        <button onclick="cartApp.updateQuantity('${item.cartId}', 1)"
+                                                class="w-6 h-6 rounded-lg bg-kraft text-robusta border-2 border-robusta flex items-center justify-center font-black text-xs hover:bg-accentYellow transition-colors">
+                                            +
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button onclick="cartApp.removeItem('${item.cartId}')"
+                                        class="text-gray-400 hover:text-terracotta p-2 transition-colors">
+                                    <i class="fa-solid fa-trash-can text-sm"></i>
+                                </button>
+                            </div>
+
+                            <input type="text" value="${this.escapeHtml(item.note)}" placeholder="Ghi chú (VD: ít đường, nhiều đá...)"
+                                   oninput="cartApp.updateNote('${item.cartId}', this.value)"
+                                   class="w-full px-3 py-1.5 rounded-lg border-2 border-robusta/30 bg-kraft text-xs font-medium text-robusta focus:outline-none focus:border-robusta transition-all">
+                        </div>
+                    `).join('');
+                }
+
+                this.cartTotalPrice.textContent = this.formatVND(this.getTotal());
+            }
+
+            async handleCheckout(e) {
+                e.preventDefault();
+
+                if (this.cart.length === 0) return;
+
+                const [y, m, d] = document.getElementById('custDate').value.split('-');
+                const pickupDate = `${d}/${m}/${y}`;
+
+                const orderData = {
+                    name: document.getElementById('custName').value.trim(),
+                    pickupDate,
+                    items: this.cart.map(item => ({
+                        category: item.category,
+                        size: item.size,
+                        quantity: item.quantity,
+                        note: item.note || ''
+                    }))
+                };
+
+                const submitBtn = document.getElementById('submitOrderBtn');
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'Đang gửi đơn...';
+
+                try {
+                    await this.sendOrderToSheet(orderData);
+                } catch (err) {
+                    console.error('Gửi đơn lên Google Sheet thất bại:', err);
+                    this.showToast('Lỗi mạng, không gửi được đơn. Thử lại nhé!');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                    return;
+                }
+
+                submitBtn.innerHTML = originalBtnText;
+
+                this.cart = [];
+                this.saveStorage();
+                this.updateUI();
+
+                this.closeCart();
+                this.checkoutForm.reset();
+                this.setDefaultPickupDate();
+                this.openSuccessModal();
+            }
+
+            // Đẩy đơn hàng vào Google Sheet online qua Google Apps Script Web App
+            sendOrderToSheet(orderData) {
+                if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL === 'PASTE_YOUR_WEB_APP_URL_HERE') {
+                    console.warn('Chưa cấu hình GOOGLE_SHEET_WEBHOOK_URL, bỏ qua bước gửi đơn lên Sheet.');
+                    return Promise.resolve();
+                }
+
+                // Dùng mode 'no-cors' + Content-Type text/plain vì Apps Script Web App
+                // không trả về header CORS, nhưng request vẫn thực thi & ghi vào Sheet bình thường.
+                return fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(orderData)
+                });
+            }
+
+            openSuccessModal() {
+                this.successModal.classList.remove('hidden');
+                setTimeout(() => {
+                    this.successModal.classList.remove('opacity-0');
+                    this.successModal.querySelector('div').classList.remove('scale-95');
+                    this.successModal.querySelector('div').classList.add('scale-100');
+                }, 10);
+            }
+
+            closeSuccessModal() {
+                this.successModal.classList.add('opacity-0');
+                this.successModal.querySelector('div').classList.remove('scale-100');
+                this.successModal.querySelector('div').classList.add('scale-95');
+                setTimeout(() => {
+                    this.successModal.classList.add('hidden');
+                }, 300);
+            }
+
+            showToast(msg) {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toastMsg');
+                
+                toastMsg.textContent = msg;
+                toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                }, 2500);
+            }
+        }
+
+        let cartApp;
+        window.addEventListener('DOMContentLoaded', () => {
+            cartApp = new CartApp();
+        });
+    </script>
+</body>
+</html>
