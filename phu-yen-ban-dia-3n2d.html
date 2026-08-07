@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phú Yên Bản Địa — Hành Trình 3N2Đ Chân Thực Từ Sài Gòn</title>
+<meta name="description" content="Lịch trình 3 ngày 2 đêm Sài Gòn - Phú Yên chọn lọc từ quán ăn, cà phê, điểm đến mà chính người Tuy Hòa hay lui tới. Kèm địa chỉ, giờ mở cửa, giá tham khảo và mẹo bản địa.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ocean: { 950:'#0A2C3A', 900:'#0E3A4D', 800:'#124A5F', 700:'#175D76', 600:'#1C6E86', 500:'#2483A0', 300:'#8FC4D6' },
+          sun:   { 700:'#A9670F', 600:'#C97F1E', 500:'#E7A23A', 400:'#F0B65C', 300:'#F6CB86', 100:'#FCEBCB' },
+          clay:  { 700:'#7C3B22', 600:'#A8512E', 500:'#BD6440', 400:'#D68B68', 200:'#EFCFBB' },
+          sand:  { 50:'#FBF6EA', 100:'#F6ECD4', 200:'#EFDFB8' },
+          ink:   { 900:'#1E2624', 800:'#2A3532', 700:'#3A4744', 500:'#5B6863' },
+          seaweed:{ 700:'#3D5647', 600:'#4F6B57', 500:'#63836C', 200:'#C9D8CC' }
+        },
+        fontFamily: {
+          display: ['"Be Vietnam Pro"','system-ui','sans-serif'],
+          body: ['"Be Vietnam Pro"','system-ui','sans-serif'],
+          hand: ['"Caveat"','cursive']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#FBF6EA; }
+
+  .hex, .hex-icon {
+    clip-path: polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+  }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    * { animation: none !important; }
+  }
+
+  .basalt-strip { display:flex; align-items:flex-end; overflow:hidden; }
+  .basalt-strip .col { flex: 1 0 auto; margin: 0 -1px; }
+
+  .filter-btn[data-active="true"] {
+    background-color: #A8512E;
+    color: #FBF6EA;
+    border-color: #A8512E;
+  }
+
+  .day-tab[data-active="true"] {
+    background-color: #0E3A4D;
+    color: #FBF6EA;
+  }
+
+  ::selection { background: #E7A23A; color: #0A2C3A; }
+
+  .timeline-line { background: repeating-linear-gradient(180deg, #A8512E 0, #A8512E 6px, transparent 6px, transparent 12px); }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid #E7A23A;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+
+<body class="font-body text-ink-900 antialiased">
+
+<!-- ===================== NAV ===================== -->
+<header class="sticky top-0 z-50 bg-sand-50/90 backdrop-blur border-b border-clay-600/15">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-2 group">
+      <span class="hex w-6 h-6 bg-clay-600 group-hover:bg-sun-500 transition-colors"></span>
+      <span class="font-display font-extrabold tracking-tight text-lg text-ocean-950">XỨ NẪU ĐI</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-ink-800">
+      <a href="#khobau" class="hover:text-clay-600 transition-colors">Kho Báu Bản Địa</a>
+      <a href="#lichtrinh" class="hover:text-clay-600 transition-colors">Lịch Trình 3N2Đ</a>
+      <a href="#meo" class="hover:text-clay-600 transition-colors">Bản Đồ &amp; Mẹo Hay</a>
+    </nav>
+    <a href="#lichtrinh" class="hidden md:inline-flex items-center gap-2 bg-ocean-950 text-sand-50 text-sm font-bold px-4 py-2.5 rounded-full hover:bg-clay-600 transition-colors">
+      Xem Lịch Trình
+    </a>
+    <button id="menuBtn" class="md:hidden p-2 text-ocean-950" aria-label="Mở menu" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-clay-600/15 bg-sand-50 px-5 py-4 space-y-3">
+    <a href="#khobau" class="block font-semibold text-ink-800">Kho Báu Bản Địa</a>
+    <a href="#lichtrinh" class="block font-semibold text-ink-800">Lịch Trình 3N2Đ</a>
+    <a href="#meo" class="block font-semibold text-ink-800">Bản Đồ &amp; Mẹo Hay</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero" class="relative overflow-hidden bg-gradient-to-b from-ocean-950 via-ocean-900 to-ocean-800 text-sand-50">
+  <!-- decorative hex field -->
+  <div class="pointer-events-none absolute inset-0 opacity-[0.10]" aria-hidden="true">
+    <div class="grid grid-cols-8 gap-2 p-6 -rotate-6 scale-125">
+      <template id="heroHexTemplate"></template>
+    </div>
+  </div>
+  <div class="pointer-events-none absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-sun-500/25 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-10 sm:pt-24 sm:pb-16">
+    <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-widest uppercase text-sun-300 bg-sand-50/10 border border-sun-400/30 px-4 py-1.5 rounded-full">
+      <span class="hex-icon w-2 h-2 bg-sun-400 inline-block"></span>
+      17 địa điểm đã xác minh · Không FOMO, không chặt chém
+    </span>
+
+    <h1 class="mt-6 font-display font-black leading-[1.05] text-4xl sm:text-6xl lg:text-7xl max-w-4xl">
+      Phú Yên Bản Địa
+      <span class="block text-sun-400">Hành Trình 3N2Đ</span>
+      <span class="block">Chân Thực Từ Sài Gòn</span>
+    </h1>
+
+    <p class="mt-6 max-w-2xl text-base sm:text-lg text-sand-100/85 leading-relaxed">
+      Không phải Bãi Xép trong ảnh mạng đang đóng cửa cải tạo, không phải quán "triệu view" chỉ để chụp hình.
+      Đây là lịch trình được ráp lại từ chính chỗ người Tuy Hòa hay ăn sáng, hay ngồi cà phê,
+      hay chở nhau ra biển lúc chiều tà — dành cho người đi xe khách tới nơi lúc 5 giờ sáng và muốn đi chậm mà chạm được thật.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <a href="#lichtrinh" class="inline-flex items-center gap-2 bg-sun-500 text-ocean-950 font-bold px-6 py-3.5 rounded-full hover:bg-sun-400 hover:-translate-y-0.5 transition-all shadow-lg shadow-sun-500/20">
+        Xem Lịch Trình Chi Tiết
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#khobau" class="inline-flex items-center gap-2 text-sand-100 font-semibold px-2 py-3.5 hover:text-sun-300 transition-colors">
+        Khám phá quán ăn bản địa ↓
+      </a>
+    </div>
+
+    <p class="font-hand text-xl sm:text-2xl text-sun-300/90 mt-10">
+      "Muốn biết quán nào ngon — cứ nhìn coi dân Tuy Hòa ngồi ở đâu."
+    </p>
+  </div>
+
+  <!-- Basalt column divider — signature motif dựa trên Gành Đá Đĩa -->
+  <div class="basalt-strip h-14 sm:h-20" id="basaltStrip" aria-hidden="true"></div>
+</section>
+
+<!-- ===================== KHO BÁU BẢN ĐỊA ===================== -->
+<section id="khobau" class="bg-sand-50 py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-xs font-bold tracking-widest uppercase text-clay-600">Kho Báu Bản Địa</span>
+      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-ocean-950">
+        Ăn như người Tuy Hòa, không phải như khách du lịch
+      </h2>
+      <p class="mt-4 text-ink-700 leading-relaxed">
+        Mỗi địa điểm dưới đây đều có địa chỉ theo Google Maps, khung giờ, giá tham khảo — và một từ khóa
+        để bạn tự tra thêm video review thật trên TikTok / YouTube trước khi đi, thay vì tin lời quảng cáo.
+      </p>
+    </div>
+
+    <!-- filter -->
+    <div class="mt-8 flex flex-wrap gap-2.5" id="filterBar">
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="all">Tất cả</button>
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="sang">Ăn sáng</button>
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="trua-toi">Trưa – Tối</button>
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="ca-phe">Cà phê</button>
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="thien-nhien">Thiên nhiên &amp; Di tích</button>
+    </div>
+
+    <div id="spotsGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ===================== LỊCH TRÌNH ===================== -->
+<section id="lichtrinh" class="bg-ocean-950 text-sand-50 py-16 sm:py-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-xs font-bold tracking-widest uppercase text-sun-300">Lịch Trình 3 Ngày 2 Đêm</span>
+      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl">
+        Đi chậm mà chạm được xứ Nẫu
+      </h2>
+    </div>
+
+    <!-- transport card -->
+    <div class="mt-8 grid sm:grid-cols-3 gap-4 reveal">
+      <div class="bg-sand-50/5 border border-sand-50/15 rounded-2xl p-5">
+        <div class="hex-icon w-8 h-8 bg-sun-500 flex items-center justify-center text-ocean-950 font-black text-xs mb-3">XE</div>
+        <p class="font-display font-bold text-sm mb-1">Xe khách giường nằm</p>
+        <p class="text-sm text-sand-100/80 leading-relaxed">Khởi hành ~17:00–20:00 từ bến xe Miền Đông/An Sương, tới bến xe Tuy Hòa (90–92 Nguyễn Tất Thành) khoảng 5:00 sáng hôm sau. Hành trình 10–11 tiếng, giá tham khảo 250.000–450.000đ. Các nhà xe chạy tuyến này: Phúc Thuận Thảo, Cúc Tư, Hoa Nho, Bình Phương — nên đặt trước qua tổng đài/app ít nhất 1 ngày.</p>
+      </div>
+      <div class="bg-sand-50/5 border border-sand-50/15 rounded-2xl p-5">
+        <div class="hex-icon w-8 h-8 bg-seaweed-500 flex items-center justify-center text-ocean-950 font-black text-xs mb-3">TÀU</div>
+        <p class="font-display font-bold text-sm mb-1">Tàu hỏa</p>
+        <p class="text-sm text-sand-100/80 leading-relaxed">Các chuyến tàu Thống Nhất (SE) từ ga Sài Gòn đều dừng ga Tuy Hòa, thời gian di chuyển khoảng 9–10 tiếng. Hợp với người muốn ngủ một giấc dài và thoải mái đi lại hơn xe khách.</p>
+      </div>
+      <div class="bg-sand-50/5 border border-sand-50/15 rounded-2xl p-5">
+        <div class="hex-icon w-8 h-8 bg-clay-500 flex items-center justify-center text-ocean-950 font-black text-xs mb-3">BAY</div>
+        <p class="font-display font-bold text-sm mb-1">Máy bay</p>
+        <p class="text-sm text-sand-100/80 leading-relaxed">Sân bay Tuy Hòa (Đông Tác) có đường bay thẳng từ TP.HCM, thời gian bay khoảng 1 giờ — nhanh nhất nhưng lịch trình 3N2Đ này được thiết kế theo nhịp xe khách tới lúc 5h sáng.</p>
+      </div>
+    </div>
+
+    <!-- day tabs -->
+    <div class="mt-10 flex flex-wrap gap-2.5" id="dayTabs"></div>
+    <div id="dayContent" class="mt-8"></div>
+  </div>
+</section>
+
+<!-- ===================== BẢN ĐỒ & MẸO GIA TRUYỀN ===================== -->
+<section id="meo" class="bg-sand-100 py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-xs font-bold tracking-widest uppercase text-clay-600">Bản Đồ &amp; Mẹo Gia Truyền</span>
+      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-ocean-950">
+        Vài điều chỉ người đi nhiều mới biết
+      </h2>
+    </div>
+
+    <div class="mt-10 grid lg:grid-cols-5 gap-8">
+      <!-- tips -->
+      <div class="lg:col-span-3 space-y-4">
+
+        <div class="flex gap-4 bg-sand-50 rounded-2xl p-5 border border-clay-600/10 reveal">
+          <span class="hex-icon shrink-0 w-9 h-9 bg-clay-600 text-sand-50 font-display font-bold flex items-center justify-center">1</span>
+          <div>
+            <p class="font-display font-bold text-ocean-950">Mua đặc sản đúng giá</p>
+            <p class="mt-1 text-sm text-ink-700 leading-relaxed">Ưu tiên các quầy có niêm yết giá ở chợ Tuy Hòa hoặc chợ đêm thay vì các sạp lưu động ven quốc lộ. Hải sản mua theo cân nên đứng nhìn cân tại chỗ. Bò một nắng muối kiến vàng, rượu Quán Đế, bánh tráng Hòa Đa là ba món mang về được người Tuy Hòa gật đầu nhiều nhất.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 bg-sand-50 rounded-2xl p-5 border border-clay-600/10 reveal">
+          <span class="hex-icon shrink-0 w-9 h-9 bg-clay-600 text-sand-50 font-display font-bold flex items-center justify-center">2</span>
+          <div>
+            <p class="font-display font-bold text-ocean-950">Bãi Xép hiện đang đóng cửa</p>
+            <p class="mt-1 text-sm text-ink-700 leading-relaxed">Khu Bãi Xép – Ghềnh Ông (bối cảnh phim "Tôi thấy hoa vàng trên cỏ xanh") tạm ngừng đón khách từ 9/2024 để cải tạo, chưa có ngày mở lại. Đừng đưa vào lịch trình kẻo đến nơi rào chắn — cảm giác biển hoang sơ tương tự vẫn có ở Gành Đá Đĩa hoặc Đầm Ô Loan lúc sáng sớm.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 bg-sand-50 rounded-2xl p-5 border border-clay-600/10 reveal">
+          <span class="hex-icon shrink-0 w-9 h-9 bg-clay-600 text-sand-50 font-display font-bold flex items-center justify-center">3</span>
+          <div>
+            <p class="font-display font-bold text-ocean-950">Về tên gọi "Phú Yên"</p>
+            <p class="mt-1 text-sm text-ink-700 leading-relaxed">Từ 30/6/2025, tỉnh Phú Yên đã sáp nhập vào tỉnh Đắk Lắk theo chủ trương sắp xếp lại đơn vị hành chính; TP. Tuy Hòa cũ nay thuộc tỉnh Đắk Lắk. Tuy vậy người dân, quán xá, bảng hiệu và cộng đồng du lịch vẫn quen gọi vùng đất này là "Phú Yên", "Tuy Hòa" — bạn cứ hỏi đường, hỏi quán như bình thường.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 bg-sand-50 rounded-2xl p-5 border border-clay-600/10 reveal">
+          <span class="hex-icon shrink-0 w-9 h-9 bg-clay-600 text-sand-50 font-display font-bold flex items-center justify-center">4</span>
+          <div>
+            <p class="font-display font-bold text-ocean-950">Di chuyển giữa các điểm</p>
+            <p class="mt-1 text-sm text-ink-700 leading-relaxed">Gành Đá Đĩa và Mũi Điện cách trung tâm 30–35km, taxi/Grab không sẵn như Sài Gòn. Thuê xe máy ngay ngày đầu (100.000–150.000đ/ngày), đổ xăng đầy trước khi ra tuyến Bắc hoặc Nam vì trạm xăng dọc đường khá thưa.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 bg-sand-50 rounded-2xl p-5 border border-clay-600/10 reveal">
+          <span class="hex-icon shrink-0 w-9 h-9 bg-clay-600 text-sand-50 font-display font-bold flex items-center justify-center">5</span>
+          <div>
+            <p class="font-display font-bold text-ocean-950">Tránh khung giờ nắng gắt</p>
+            <p class="mt-1 text-sm text-ink-700 leading-relaxed">11:00–14:00 nắng miền Trung rất gắt, kể cả người Tuy Hòa cũng tránh ra đường giờ này. Xếp lịch ăn trưa và nghỉ ngơi khung giờ đó thay vì cố tham quan ngoài trời.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- map -->
+      <div class="lg:col-span-2 space-y-4">
+        <div class="rounded-2xl overflow-hidden border border-clay-600/15 bg-sand-50 reveal">
+          <iframe
+            title="Bản đồ Tuy Hòa, Phú Yên"
+            src="https://www.google.com/maps?q=Tuy+Hoa,+Phu+Yen,+Vietnam&output=embed"
+            class="w-full h-64 sm:h-72"
+            style="border:0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="bg-sand-50 rounded-2xl p-5 border border-clay-600/10 reveal">
+          <p class="font-display font-bold text-ocean-950 mb-3">Bản đồ theo cụm hành trình</p>
+          <div class="space-y-2.5">
+            <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Trung+tam+TP+Tuy+Hoa+Phu+Yen" class="flex items-center justify-between text-sm font-semibold bg-sand-100 hover:bg-sun-100 rounded-xl px-4 py-3 transition-colors">
+              Cụm trung tâm Tuy Hòa (Ngày 1)
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ganh+Da+Dia+Tuy+An+Phu+Yen" class="flex items-center justify-between text-sm font-semibold bg-sand-100 hover:bg-sun-100 rounded-xl px-4 py-3 transition-colors">
+              Cụm phía Bắc – Gành Đá Đĩa (Ngày 2)
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mui+Dien+Bai+Mon+Phu+Yen" class="flex items-center justify-between text-sm font-semibold bg-sand-100 hover:bg-sun-100 rounded-xl px-4 py-3 transition-colors">
+              Cụm phía Nam – Mũi Điện (Ngày 3)
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-ocean-950 text-sand-100">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14">
+    <div class="flex items-center gap-2">
+      <span class="hex w-6 h-6 bg-sun-500"></span>
+      <span class="font-display font-extrabold tracking-tight text-lg text-sand-50">XỨ NẪU ĐI</span>
+    </div>
+    <p class="font-hand text-2xl sm:text-3xl text-sun-300 mt-6 max-w-xl leading-snug">
+      Chúc bạn có một chuyến đi thong thả và trọn vẹn — chậm mà chắc, mộc mà ấm, đúng chất người xứ Nẫu.
+    </p>
+    <div class="mt-8 pt-6 border-t border-sand-50/15 text-xs text-sand-100/60 leading-relaxed">
+      <p>© 2026 Xứ Nẫu Đi — Phú Yên Bản Địa. Nội dung tổng hợp từ trải nghiệm thực tế, Google Maps và cộng đồng du lịch Phú Yên tự túc trên TikTok/YouTube/Facebook.</p>
+      <p class="mt-1">Giá cả, giờ mở cửa và tình trạng địa điểm có thể thay đổi theo thời gian — vui lòng gọi trước hoặc kiểm tra lại khi lên kế hoạch.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ======================= DỮ LIỆU KHO BÁU BẢN ĐỊA ======================= */
+const CATEGORY_META = {
+  'sang':        { label: 'Ăn sáng',              color: 'sun'     },
+  'trua-toi':    { label: 'Trưa – Tối',            color: 'clay'    },
+  'ca-phe':      { label: 'Cà phê',                color: 'seaweed' },
+  'thien-nhien': { label: 'Thiên nhiên & Di tích', color: 'ocean'   }
+};
+
+const SPOTS = [
+  { name:"Bánh Hỏi Lòng Heo Quán Yến", cat:"sang",
+    address:"118 Hùng Vương, TP. Tuy Hòa",
+    hours:"Khoảng 5:00 – 11:00 (thường hết sớm)", price:"35.000 – 50.000đ / phần",
+    note:"Quán được dân Tuy Hòa nhắc tên nhiều nhất mỗi khi có người hỏi bánh hỏi lòng heo ở đâu ngon. Không gian rộng, khách địa phương ngồi kín bàn từ sáng sớm.",
+    keyword:"Bánh hỏi lòng heo quán Yến Tuy Hòa" },
+
+  { name:"Bánh Hỏi Cháo Lòng", cat:"sang",
+    address:"175 Nguyễn Văn Linh, phường Phú Lâm, Tuy Hòa",
+    hours:"6:00 – 9:00", price:"25.000 – 35.000đ / phần",
+    note:"Quán nhỏ ven đường, khách chủ yếu là người quanh xóm ghé trước giờ đi làm — không biển hiệu hoành tráng nhưng sáng nào cũng đông bàn.",
+    keyword:"Bánh hỏi cháo lòng Nguyễn Văn Linh Tuy Hòa" },
+
+  { name:"Bún Cá Đất Phú", cat:"sang",
+    address:"169 Lê Thánh Tôn, TP. Tuy Hòa",
+    hours:"6:00 – 20:00", price:"20.000 – 50.000đ / tô",
+    note:"Món bún cá sứa dầm là lý do quán này được cả khách lẫn người bản địa truyền tai nhau. Nước dùng thanh, không béo như bún cá ở nhiều vùng biển khác.",
+    keyword:"Bún cá Đất Phú Tuy Hòa review" },
+
+  { name:"Bún Cá Sunviea", cat:"sang",
+    address:"259 Điện Biên Phủ, TP. Tuy Hòa",
+    hours:"6:00 – 22:00", price:"30.000 – 150.000đ / phần",
+    note:"Ngoài bún cá, đây là chỗ quen của dân địa phương khi thèm mắt cá ngừ đại dương — món bổ dưỡng đặc trưng chỉ vùng biển này mới sẵn nguyên liệu tươi mỗi ngày.",
+    keyword:"Bún cá Sunviea Tuy Hòa mắt cá ngừ" },
+
+  { name:"Cơm Niêu 111 Lê Thành Phương", cat:"trua-toi",
+    address:"111 Lê Thành Phương, phường 8, TP. Tuy Hòa",
+    hours:"9:00 – 21:30", price:"35.000 – 275.000đ / món",
+    note:"Cơm niêu nấu từ gạo Nàng Hương, ăn kèm cá kho tộ và rau muống xào tỏi — bữa trưa hoặc tối kiểu gia đình mà dân văn phòng Tuy Hòa hay ghé.",
+    keyword:"Cơm niêu 111 Lê Thành Phương Tuy Hòa" },
+
+  { name:"Quán Ốc Bơ", cat:"trua-toi",
+    address:"265 Điện Biên Phủ, phường 5, TP. Tuy Hòa",
+    hours:"10:00 – 23:30", price:"30.000 – 100.000đ / phần",
+    note:"Buổi tối quán luôn rôm rả tiếng cười của nhóm bạn trẻ Tuy Hòa lai rai ốc và chân gà nướng — đúng chất ăn khuya của xứ Nẫu.",
+    keyword:"Quán Ốc Bơ Điện Biên Phủ Tuy Hòa" },
+
+  { name:"Hải Sản Năm Ánh", cat:"trua-toi",
+    address:"22 Nguyễn Thị Minh Khai, ngã 4 Nguyễn Đình Chiểu, phường 7, TP. Tuy Hòa",
+    hours:"Từ chiều đến tối muộn", price:"Bình dân, tính theo món / kg",
+    note:"Ghẹ, cua, tôm, mực chế biến kiểu nhà làm, không cầu kỳ trang trí — được người Tuy Hòa giới thiệu vì cân đủ, giá thật.",
+    keyword:"Hải sản Năm Ánh Tuy Hòa" },
+
+  { name:"Chợ Tuy Hòa — phiên sáng", cat:"sang",
+    address:"Khu chợ trung tâm TP. Tuy Hòa",
+    hours:"Sôi động nhất 5:00 – 10:00", price:"Giá niêm yết, hải sản theo cân",
+    note:"Ghé đúng lúc ghe vừa cập bến để thấy cá tươi nhất, giá cũng mềm nhất. Đây là nơi thấy rõ nhịp sống thật của người Tuy Hòa, không phải cảnh dàn dựng cho khách.",
+    keyword:"Chợ Tuy Hòa sáng sớm hải sản" },
+
+  { name:"Chợ Đêm Tuy Hòa", cat:"trua-toi",
+    address:"Giao lộ Hùng Vương – Trần Phú, TP. Tuy Hòa",
+    hours:"Khoảng 17:00 – 22:00", price:"Đồ ăn vặt 5.000 – 40.000đ",
+    note:"Mua bò một nắng muối kiến vàng, rượu Quán Đế, bánh tráng Hòa Đa làm quà. Phần lớn quầy đã niêm yết giá sẵn nên không cần trả giá gắt.",
+    keyword:"Chợ đêm Tuy Hòa Phú Yên" },
+
+  { name:"Café Tùng", cat:"ca-phe",
+    address:"Đường An Dương Vương, phường 9, TP. Tuy Hòa",
+    hours:"Mở cả ngày", price:"20.000 – 35.000đ / ly",
+    note:"Quán cà phê hoài cổ mà người Tuy Hòa ghé đều đặn mỗi tuần — bàn ghế cũ, một chiếc TV cũ kỹ, không gian không cố gắng để 'sống ảo'.",
+    keyword:"Café Tùng An Dương Vương Tuy Hòa" },
+
+  { name:"Cà Phê Phố Xanh", cat:"ca-phe",
+    address:"145 Đại lộ Hùng Vương, phường 6, TP. Tuy Hòa",
+    hours:"Mở cả ngày đến tối muộn", price:"25.000 – 45.000đ / ly",
+    note:"View phố nhìn từ trên cao, có hồ cá Koi — ban ngày yên tĩnh, tối lên đèn rất đẹp. Gia đình người Tuy Hòa hay chọn đây cho buổi tối cuối tuần.",
+    keyword:"Cà phê Phố Xanh Tuy Hòa" },
+
+  { name:"Tháp Nghinh Phong", cat:"thien-nhien",
+    address:"Ngã giao Nguyễn Hữu Thọ – Độc Lập, TP. Tuy Hòa",
+    hours:"Mở tự do 24/7, miễn phí", price:"Miễn phí",
+    note:"Đến sớm 5:00–6:00 để đón bình minh gần như không một bóng người, hoặc quay lại sau 18:30 xem trình diễn ánh sáng — công trình lấy cảm hứng từ chính Gành Đá Đĩa.",
+    keyword:"Tháp Nghinh Phong bình minh Tuy Hòa" },
+
+  { name:"Tháp Nhạn", cat:"thien-nhien",
+    address:"Núi Nhạn, TP. Tuy Hòa",
+    hours:"6:30 – 23:00, miễn phí", price:"Miễn phí",
+    note:"Tháp Chăm cổ nhìn xuống sông Đà Rằng, đẹp nhất lúc chiều tà 16:30–20:30 khi nắng nhạt dần trên gạch nung.",
+    keyword:"Tháp Nhạn Tuy Hòa hoàng hôn" },
+
+  { name:"Gành Đá Đĩa", cat:"thien-nhien",
+    address:"Xã An Ninh Đông, huyện Tuy An (~35km phía Bắc Tuy Hòa)",
+    hours:"8:00 – 18:30", price:"20.000đ người lớn · 10.000đ trẻ em (+5.000đ xe điện)",
+    note:"Nên đến ngay khi vừa mở cửa để tránh nắng gắt và dòng người chụp ảnh buổi trưa — đá đã nằm đó khoảng 200 triệu năm nên không sợ 'hết cảnh' để chụp.",
+    keyword:"Gành Đá Đĩa Phú Yên sáng sớm" },
+
+  { name:"Nhà Thờ Mằng Lăng", cat:"thien-nhien",
+    address:"Xã An Thạch, huyện Tuy An",
+    hours:"Khuôn viên 7:00 – 17:00, miễn phí", price:"Miễn phí",
+    note:"Nhà thờ kiến trúc Gothic hơn 130 năm tuổi, nơi lưu giữ cuốn sách chữ Quốc ngữ đầu tiên. Nên ăn mặc lịch sự và giữ yên tĩnh vì đây vẫn là nơi sinh hoạt tôn giáo thật của giáo xứ.",
+    keyword:"Nhà thờ Mằng Lăng Phú Yên" },
+
+  { name:"Đầm Ô Loan", cat:"thien-nhien",
+    address:"Chân đèo Quán Cau, thị trấn Chí Thạnh, huyện Tuy An (~22km phía Bắc Tuy Hòa)",
+    hours:"Đẹp nhất 5:30–7:00 hoặc 16:30–18:00", price:"Sò huyết theo giá chợ, khoảng 100.000 – 200.000đ / kg",
+    note:"Ngồi quán ven đầm ăn sò huyết nướng, nhìn ngư dân kéo lưới lúc hoàng hôn. Nên hỏi giá hải sản trước khi gọi món.",
+    keyword:"Đầm Ô Loan Phú Yên hoàng hôn" },
+
+  { name:"Mũi Điện – Bãi Môn", cat:"thien-nhien",
+    address:"Xã Hòa Tâm, khu vực Đông Hòa (~35km phía Nam Tuy Hòa, giáp Vũng Rô)",
+    hours:"Hải đăng mở 7:30–11:30 & 13:30–17:00", price:"Khoảng 30.000đ / người (đã gồm Bãi Môn)",
+    note:"Nơi được xem là đón ánh mặt trời sớm nhất trên đất liền Việt Nam. Leo khoảng 110 bậc thang lên hải đăng Đại Lãnh xây từ thời Pháp để nhìn trọn Bãi Môn phía dưới.",
+    keyword:"Mũi Điện Bãi Môn Phú Yên bình minh" }
+];
+
+function buildMapsUrl(address){
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address + ", Phú Yên");
+}
+function buildTikTokUrl(keyword){
+  return "https://www.tiktok.com/search?q=" + encodeURIComponent(keyword);
+}
+function buildYoutubeUrl(keyword){
+  return "https://www.youtube.com/results?search_query=" + encodeURIComponent(keyword);
+}
+
+function spotCard(spot){
+  const meta = CATEGORY_META[spot.cat];
+  return `
+  <article class="reveal group bg-white/60 border border-clay-600/12 rounded-2xl p-5 flex flex-col hover:shadow-xl hover:shadow-clay-600/10 hover:-translate-y-1 transition-all">
+    <div class="flex items-start justify-between gap-3">
+      <span class="hex-icon w-9 h-9 shrink-0 bg-${meta.color}-500 flex items-center justify-center">
+        <span class="w-2 h-2 rounded-full bg-white/90"></span>
+      </span>
+      <span class="text-[11px] font-bold uppercase tracking-wide text-${meta.color}-700 bg-${meta.color}-100/70 px-2.5 py-1 rounded-full">${meta.label}</span>
+    </div>
+    <h3 class="mt-4 font-display font-bold text-lg text-ocean-950 leading-snug">${spot.name}</h3>
+    <p class="mt-2 text-sm text-ink-700 flex items-start gap-1.5">
+      <svg class="shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      ${spot.address}
+    </p>
+    <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-500 font-medium">
+      <span>🕒 ${spot.hours}</span>
+      <span>💰 ${spot.price}</span>
+    </div>
+    <p class="mt-3 text-sm text-ink-700 leading-relaxed flex-1">${spot.note}</p>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <a href="${buildMapsUrl(spot.address)}" target="_blank" rel="noopener" class="text-xs font-bold px-3 py-2 rounded-full bg-ocean-950 text-sand-50 hover:bg-clay-600 transition-colors">Xem Google Maps</a>
+      <a href="${buildTikTokUrl(spot.keyword)}" target="_blank" rel="noopener" class="text-xs font-bold px-3 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors">Review TikTok</a>
+      <a href="${buildYoutubeUrl(spot.keyword)}" target="_blank" rel="noopener" class="text-xs font-bold px-3 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors">Review YouTube</a>
+    </div>
+  </article>`;
+}
+
+function renderSpots(filter){
+  const grid = document.getElementById('spotsGrid');
+  const list = filter === 'all' ? SPOTS : SPOTS.filter(s => s.cat === filter);
+  grid.innerHTML = list.map(spotCard).join('');
+  observeReveals();
+}
+
+document.getElementById('filterBar').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.dataset.active = 'false');
+  btn.dataset.active = 'true';
+  renderSpots(btn.dataset.filter);
+});
+
+/* ======================= DỮ LIỆU LỊCH TRÌNH 3N2Đ ======================= */
+const TONE = {
+  dawn:      { dot:'bg-sun-300',  chip:'bg-sun-300/15 text-sun-300' },
+  midday:    { dot:'bg-sun-500',  chip:'bg-sun-500/15 text-sun-300' },
+  afternoon: { dot:'bg-clay-500', chip:'bg-clay-500/20 text-clay-200' },
+  night:     { dot:'bg-ocean-500',chip:'bg-ocean-500/25 text-ocean-300' }
+};
+
+const ITINERARY = [
+  { day:"Ngày 1", title:"Tuy Hòa Thức Giấc",
+    blocks:[
+      { time:"Sáng", range:"05:00 – 10:30", tone:"dawn", items:[
+        {t:"05:00", d:"Xe khách đến bến xe Tuy Hòa (90–92 Nguyễn Tất Thành, phường 2). Xuống xe, hít hà không khí biển đầu tiên trong ngày."},
+        {t:"05:15", d:"Ra Tháp Nghinh Phong (cách bến xe khoảng 10 phút, miễn phí, mở 24/7) đón bình minh gần như không một bóng người."},
+        {t:"06:00", d:"Ăn sáng Bánh Hỏi Lòng Heo Quán Yến — 118 Hùng Vương, quán được dân Tuy Hòa nhắc tên nhiều nhất."},
+        {t:"07:00", d:"Dạo bãi biển Tuy Hòa, ngắm ngư dân kéo lưới sớm."},
+        {t:"08:30", d:"Nhận phòng khách sạn, tắm rửa, chợp mắt bù lại giấc ngủ trên xe đêm."}
+      ]},
+      { time:"Trưa", range:"11:30 – 14:00", tone:"midday", items:[
+        {t:"11:30", d:"Ăn trưa tại Cơm Niêu 111 Lê Thành Phương hoặc Bún Cá Sunviea (259 Điện Biên Phủ)."},
+        {t:"12:30", d:"Nghỉ trưa tránh nắng gắt — người Tuy Hòa cũng nghỉ khung giờ này, quán xá thưa khách hẳn."}
+      ]},
+      { time:"Chiều", range:"16:00 – 18:00", tone:"afternoon", items:[
+        {t:"16:00", d:"Lên Tháp Nhạn (miễn phí, 6:30–23:00) ngắm sông Đà Rằng đổ ra biển lúc chiều tà."},
+        {t:"17:30", d:"Cà phê tại Café Tùng, đường An Dương Vương — quán hoài cổ dân địa phương ghé mỗi tuần."}
+      ]},
+      { time:"Tối", range:"19:00 – 22:00", tone:"night", items:[
+        {t:"19:00", d:"Ăn tối và dạo Chợ Đêm Tuy Hòa (giao Hùng Vương – Trần Phú)."},
+        {t:"20:30", d:"Ăn vặt ốc tại Quán Ốc Bơ, 265 Điện Biên Phủ — chỗ dân trẻ Tuy Hòa hay tụ tập."}
+      ]}
+    ],
+    tip:"Grab/taxi ở Tuy Hòa không sẵn xe như Sài Gòn — tranh thủ thuê luôn xe máy ngay ngày đầu (100.000–150.000đ/ngày) để chủ động suốt 3 ngày còn lại."
+  },
+  { day:"Ngày 2", title:"Cung Đường Di Sản Phía Bắc",
+    blocks:[
+      { time:"Sáng", range:"06:00 – 10:30", tone:"dawn", items:[
+        {t:"06:00", d:"Ăn sáng Bánh Hỏi Cháo Lòng, 175 Nguyễn Văn Linh (chỉ bán 6:00–9:00, đi trễ là hết)."},
+        {t:"06:45", d:"Khởi hành bằng xe máy ra huyện Tuy An, khoảng 35km về phía Bắc."},
+        {t:"08:00", d:"Tham quan Gành Đá Đĩa (vé 20.000đ, mở cửa 8:00–18:30) — đến sớm để tránh nắng và đông người."},
+        {t:"09:45", d:"Ghé Nhà Thờ Mằng Lăng (miễn phí, khuôn viên mở 7:00–17:00), chiêm ngưỡng kiến trúc Gothic hơn trăm năm tuổi."}
+      ]},
+      { time:"Trưa", range:"11:00 – 14:00", tone:"midday", items:[
+        {t:"11:00", d:"Ăn trưa hải sản, sò huyết nướng tại quán ven Đầm Ô Loan."},
+        {t:"12:30", d:"Nghỉ trưa ngay tại quán ven đầm, tránh chạy xe giữa trời nắng gắt."}
+      ]},
+      { time:"Chiều", range:"15:00 – 18:00", tone:"afternoon", items:[
+        {t:"15:00", d:"Ghé nhanh Cầu Gỗ Ông Cọp trên đường, tranh thủ vài kiểu ảnh."},
+        {t:"16:30", d:"Quay lại Đầm Ô Loan đúng khung giờ vàng để ngắm hoàng hôn nhuộm tím mặt đầm (16:30–18:00)."}
+      ]},
+      { time:"Tối", range:"18:30 – 21:30", tone:"night", items:[
+        {t:"19:00", d:"Chạy xe về lại trung tâm Tuy Hòa (khoảng 45 phút)."},
+        {t:"19:45", d:"Ăn tối tại Hải Sản Năm Ánh, 22 Nguyễn Thị Minh Khai."},
+        {t:"21:00", d:"Nghỉ sớm để dưỡng sức cho ngày cuối chinh phục Mũi Điện."}
+      ]}
+    ],
+    tip:"Cung đường Bắc khá dài và trạm xăng thưa dần khi ra khỏi trung tâm — đổ xăng đầy bình ở Tuy Hòa trước khi đi, và mang theo áo khoác gió vì buổi chiều ở Đầm Ô Loan khá lộng."
+  },
+  { day:"Ngày 3", title:"Cực Đông Đón Nắng — Tạm Biệt Xứ Nẫu",
+    blocks:[
+      { time:"Sáng", range:"05:30 – 11:30", tone:"dawn", items:[
+        {t:"05:30", d:"Ra Chợ Tuy Hòa xem ghe cập bến, ăn sáng bún cá hoặc thử mắt cá ngừ đại dương tại Bún Cá Sunviea."},
+        {t:"07:30", d:"Khởi hành xuống Mũi Điện – Bãi Môn, khoảng 35km phía Nam (chừng 1–1,5 giờ chạy xe)."},
+        {t:"09:00", d:"Leo khoảng 110 bậc thang lên Hải Đăng Đại Lãnh, ngắm toàn cảnh Bãi Môn từ trên cao."},
+        {t:"10:30", d:"Xuống tắm hoặc dạo Bãi Môn — nước trong, ít người, khác hẳn không khí bãi biển trung tâm."}
+      ]},
+      { time:"Trưa", range:"12:00 – 14:00", tone:"midday", items:[
+        {t:"12:00", d:"Ăn trưa hải sản khu vực Vũng Rô hoặc chạy về lại trung tâm Tuy Hòa để ăn."},
+        {t:"13:30", d:"Trả xe máy, kiểm tra lại hành lý và vé xe khách chiều về."}
+      ]},
+      { time:"Chiều", range:"14:30 – 17:00", tone:"afternoon", items:[
+        {t:"14:30", d:"Mua đặc sản mang về tại Chợ Tuy Hòa: bánh tráng Hòa Đa, nước mắm, bò một nắng."},
+        {t:"16:00", d:"Tắm biển lần cuối hoặc ngồi cà phê tạm biệt tại Cà Phê Phố Xanh."}
+      ]},
+      { time:"Tối", range:"18:00 – 20:00", tone:"night", items:[
+        {t:"18:00", d:"Ăn tối nhẹ gần khu vực bến xe."},
+        {t:"19:00", d:"Ra bến xe Tuy Hòa lên xe khách về lại Sài Gòn (chuyến tối thường 17:00–20:00, tới Sài Gòn sáng hôm sau)."}
+      ]}
+    ],
+    tip:"Đặt vé xe khách chiều về trước ít nhất 1 ngày vì cuối tuần hay hết giường sớm; nên chọn giường tầng dưới nếu dễ say xe sau một ngày di chuyển nhiều."
+  }
+];
+
+function timelineBlock(block){
+  const tone = TONE[block.tone];
+  return `
+  <div class="reveal relative pl-10">
+    <span class="absolute left-0 top-0.5 hex-icon w-6 h-6 ${tone.dot} flex items-center justify-center"></span>
+    <div class="absolute left-[11px] top-6 bottom-0 w-[2px] timeline-line"></div>
+    <div class="flex flex-wrap items-baseline gap-2 mb-2">
+      <span class="font-display font-extrabold text-lg text-sand-50">${block.time}</span>
+      <span class="text-xs font-bold px-2.5 py-1 rounded-full ${tone.chip}">${block.range}</span>
+    </div>
+    <ul class="space-y-2.5 pb-8">
+      ${block.items.map(i => `
+        <li class="text-sm text-sand-100/85 leading-relaxed">
+          <span class="font-bold text-sun-300">${i.t}</span> — ${i.d}
+        </li>`).join('')}
+    </ul>
+  </div>`;
+}
+
+function dayContent(dayObj){
+  return `
+  <div class="grid md:grid-cols-2 gap-x-10 gap-y-2">
+    ${dayObj.blocks.map(timelineBlock).join('')}
+  </div>
+  <div class="reveal mt-2 flex gap-3 bg-sand-50/8 border border-sun-400/25 rounded-2xl p-5">
+    <span class="font-hand text-2xl text-sun-300 shrink-0">💡</span>
+    <p class="font-hand text-xl sm:text-2xl text-sand-100 leading-snug">${dayObj.tip}</p>
+  </div>`;
+}
+
+function renderDay(index){
+  document.querySelectorAll('.day-tab').forEach((btn, i) => btn.dataset.active = (i === index) ? 'true' : 'false');
+  document.getElementById('dayContent').innerHTML = dayContent(ITINERARY[index]);
+  observeReveals();
+}
+
+const dayTabsEl = document.getElementById('dayTabs');
+dayTabsEl.innerHTML = ITINERARY.map((d, i) => `
+  <button class="day-tab text-sm font-bold px-5 py-2.5 rounded-full border border-sand-50/25 text-sand-100 hover:bg-sand-50/10 transition-colors" data-index="${i}">
+    ${d.day} · ${d.title}
+  </button>`).join('');
+dayTabsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.day-tab');
+  if (!btn) return;
+  renderDay(Number(btn.dataset.index));
+});
+
+/* ======================= INIT ======================= */
+document.querySelector('[data-filter="all"]').dataset.active = 'true';
+renderSpots('all');
+renderDay(0);
+
+/* basalt column divider (motif dựa trên Gành Đá Đĩa) */
+(function buildBasalt(){
+  const strip = document.getElementById('basaltStrip');
+  const colors = ['bg-clay-600','bg-clay-500','bg-sun-500','bg-ocean-700','bg-clay-400','bg-seaweed-600'];
+  const n = 40;
+  let html = '';
+  for (let i = 0; i < n; i++){
+    const h = 55 + Math.round(Math.sin(i * 0.7) * 18) + (i % 3 === 0 ? 10 : 0);
+    html += `<div class="col hex ${colors[i % colors.length]}" style="height:${h}px;width:32px;"></div>`;
+  }
+  strip.innerHTML = html;
+})();
+
+/* hero decorative hex field */
+(function buildHeroHex(){
+  const wrap = document.querySelector('#hero .grid');
+  let html = '';
+  for (let i = 0; i < 48; i++){
+    html += `<span class="hex-icon block w-full aspect-square bg-sand-50"></span>`;
+  }
+  wrap.innerHTML = html;
+})();
+
+/* scroll reveal */
+function observeReveals(){
+  const els = document.querySelectorAll('.reveal:not(.is-visible)');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('is-visible')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+}
+observeReveals();
+
+/* mobile menu */
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  const isHidden = mobileMenu.classList.toggle('hidden');
+  menuBtn.setAttribute('aria-expanded', String(!isHidden));
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+</script>
+</body>
+</html>
