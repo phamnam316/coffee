@@ -85,8 +85,8 @@
       <span class="font-display font-extrabold tracking-tight text-lg text-ocean-950">XỨ NẪU ĐI</span>
     </a>
     <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-ink-800">
-      <a href="#khobau" class="hover:text-clay-600 transition-colors">Kho Báu Bản Địa</a>
       <a href="#lichtrinh" class="hover:text-clay-600 transition-colors">Lịch Trình 3N2Đ</a>
+      <a href="#khobau" class="hover:text-clay-600 transition-colors">Kho Báu Bản Địa</a>
       <a href="#meo" class="hover:text-clay-600 transition-colors">Bản Đồ &amp; Mẹo Hay</a>
     </nav>
     <a href="#lichtrinh" class="hidden md:inline-flex items-center gap-2 bg-ocean-950 text-sand-50 text-sm font-bold px-4 py-2.5 rounded-full hover:bg-clay-600 transition-colors">
@@ -97,8 +97,8 @@
     </button>
   </div>
   <div id="mobileMenu" class="hidden md:hidden border-t border-clay-600/15 bg-sand-50 px-5 py-4 space-y-3">
-    <a href="#khobau" class="block font-semibold text-ink-800">Kho Báu Bản Địa</a>
     <a href="#lichtrinh" class="block font-semibold text-ink-800">Lịch Trình 3N2Đ</a>
+    <a href="#khobau" class="block font-semibold text-ink-800">Kho Báu Bản Địa</a>
     <a href="#meo" class="block font-semibold text-ink-800">Bản Đồ &amp; Mẹo Hay</a>
   </div>
 </header>
@@ -150,33 +150,6 @@
   <div class="basalt-strip h-14 sm:h-20" id="basaltStrip" aria-hidden="true"></div>
 </section>
 
-<!-- ===================== KHO BÁU BẢN ĐỊA ===================== -->
-<section id="khobau" class="bg-sand-50 py-16 sm:py-24">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8">
-    <div class="max-w-2xl reveal">
-      <span class="text-xs font-bold tracking-widest uppercase text-clay-600">Kho Báu Bản Địa</span>
-      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-ocean-950">
-        Ăn như người Tuy Hòa, không phải như khách du lịch
-      </h2>
-      <p class="mt-4 text-ink-700 leading-relaxed">
-        Mỗi địa điểm dưới đây đều có địa chỉ theo Google Maps, khung giờ, giá tham khảo — và một từ khóa
-        để bạn tự tra thêm video review thật trên TikTok / YouTube trước khi đi, thay vì tin lời quảng cáo.
-      </p>
-    </div>
-
-    <!-- filter -->
-    <div class="mt-8 flex flex-wrap gap-2.5" id="filterBar">
-      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="all">Tất cả</button>
-      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="sang">Ăn sáng</button>
-      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="trua-toi">Trưa – Tối</button>
-      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="ca-phe">Cà phê</button>
-      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="thien-nhien">Thiên nhiên &amp; Di tích</button>
-    </div>
-
-    <div id="spotsGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </div>
-</section>
-
 <!-- ===================== LỊCH TRÌNH ===================== -->
 <section id="lichtrinh" class="bg-ocean-950 text-sand-50 py-16 sm:py-24">
   <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -209,6 +182,33 @@
     <!-- day tabs -->
     <div class="mt-10 flex flex-wrap gap-2.5" id="dayTabs"></div>
     <div id="dayContent" class="mt-8"></div>
+  </div>
+</section>
+
+<!-- ===================== KHO BÁU BẢN ĐỊA ===================== -->
+<section id="khobau" class="bg-sand-50 py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-xs font-bold tracking-widest uppercase text-clay-600">Kho Báu Bản Địa</span>
+      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-ocean-950">
+        Ăn như người Tuy Hòa, không phải như khách du lịch
+      </h2>
+      <p class="mt-4 text-ink-700 leading-relaxed">
+        Mỗi địa điểm dưới đây đều có địa chỉ theo Google Maps, khung giờ, giá tham khảo — và một từ khóa
+        để bạn tự tra thêm video review thật trên TikTok / YouTube trước khi đi, thay vì tin lời quảng cáo.
+      </p>
+    </div>
+
+    <!-- filter -->
+    <div class="mt-8 flex flex-wrap gap-2.5" id="filterBar">
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="all">Tất cả</button>
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="sang">Ăn sáng</button>
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="trua-toi">Trưa – Tối</button>
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="ca-phe">Cà phê</button>
+      <button class="filter-btn text-sm font-bold px-4 py-2 rounded-full border border-clay-600/30 text-ink-800 hover:bg-clay-600/10 transition-colors" data-filter="thien-nhien">Thiên nhiên &amp; Di tích</button>
+    </div>
+
+    <div id="spotsGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </div>
 </section>
 
@@ -610,6 +610,43 @@ const ITINERARY = [
   }
 ];
 
+/* Điểm vui chơi nổi bật của mỗi ngày — ảnh thật lấy từ Wikimedia Commons (giấy phép tái sử dụng tự do).
+   Với vài điểm chưa tìm được ảnh tự do phù hợp, dùng ô minh hoạ (icon + màu) thay vì gắn ảnh sai. */
+const HIGHLIGHTS = [
+  [ // Ngày 1
+    { name:"Cù Lao Mái Nhà", address:"Cù Lao Mái Nhà, xã An Hải, huyện Tuy An", img:null, emoji:"🏝️", color:"ocean" },
+    { name:"Tháp Nghinh Phong", address:"Quảng trường Nghinh Phong, TP. Tuy Hòa", img:null, emoji:"🗼", color:"sun" }
+  ],
+  [ // Ngày 2
+    { name:"Chợ Giai Sơn", address:"Chợ Giai Sơn, xã An Mỹ, huyện Tuy An", img:null, emoji:"🍥", color:"clay" },
+    { name:"Gành Đá Đĩa", address:"Gành Đá Đĩa, xã An Ninh Đông, huyện Tuy An",
+      img:"https://upload.wikimedia.org/wikipedia/commons/0/00/G%C3%A0nh_%C4%90%C3%A1_%C4%90%C4%A9a_-_Ph%C3%BA_Y%C3%AAn.jpg", color:"seaweed" },
+    { name:"Cầu Gỗ Ông Cọp", address:"Cầu Ông Cọp, xã An Ninh Tây, huyện Tuy An", img:null, emoji:"🌉", color:"clay" },
+    { name:"Nhà Thờ Mằng Lăng", address:"Nhà thờ Mằng Lăng, xã An Thạch, huyện Tuy An",
+      img:"https://upload.wikimedia.org/wikipedia/commons/9/97/M%E1%BA%B1ng_L%C4%83ng_Church%2C_front_view.jpg", color:"ocean" },
+    { name:"Tháp Nhạn", address:"Tháp Nhạn, TP. Tuy Hòa",
+      img:"https://upload.wikimedia.org/wikipedia/commons/1/14/Th%C3%A1p_Nh%E1%BA%A1n%2C_Tuy_H%C3%B2a%2C_Ph%C3%BA_Y%C3%AAn.JPG", color:"sun" }
+  ],
+  [ // Ngày 3
+    { name:"Bãi Biển Long Thủy", address:"Bãi biển Long Thủy, xã An Phú, TP. Tuy Hòa",
+      img:"https://upload.wikimedia.org/wikipedia/commons/4/46/Bi%E1%BB%83n_Long_Th%E1%BB%A7y_-_Tuy_H%C3%B2a_-_2009.jpg", color:"ocean" }
+  ]
+];
+
+function highlightCard(spot){
+  const media = spot.img
+    ? `<img src="${spot.img}" alt="${spot.name}" loading="lazy" class="w-full h-36 object-cover">`
+    : `<div class="w-full h-36 flex items-center justify-center bg-${spot.color}-700">
+         <span class="hex-icon w-12 h-12 bg-sand-50/90 flex items-center justify-center text-xl">${spot.emoji}</span>
+       </div>`;
+  return `
+  <a href="${buildMapsUrl(spot.address)}" target="_blank" rel="noopener"
+     class="reveal group block rounded-2xl overflow-hidden border border-sand-50/15 bg-sand-50/5 hover:-translate-y-1 hover:border-sun-400/40 transition-all">
+    ${media}
+    <p class="p-3 font-display font-bold text-sm text-sand-50 leading-snug">${spot.name}</p>
+  </a>`;
+}
+
 function timelineBlock(block){
   const tone = TONE[block.tone];
   return `
@@ -629,12 +666,20 @@ function timelineBlock(block){
   </div>`;
 }
 
-function dayContent(dayObj){
+function dayContent(dayObj, dayIndex){
+  const highlights = HIGHLIGHTS[dayIndex] || [];
   return `
   <div class="grid md:grid-cols-2 gap-x-10 gap-y-2">
     ${dayObj.blocks.map(timelineBlock).join('')}
   </div>
-  <div class="reveal mt-2 flex gap-3 bg-sand-50/8 border border-sun-400/25 rounded-2xl p-5">
+  ${highlights.length ? `
+  <div class="reveal mt-8">
+    <p class="font-display font-bold text-xs uppercase tracking-widest text-sun-300 mb-3">Điểm Nổi Bật Trong Ngày</p>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      ${highlights.map(highlightCard).join('')}
+    </div>
+  </div>` : ''}
+  <div class="reveal mt-8 flex gap-3 bg-sand-50/8 border border-sun-400/25 rounded-2xl p-5">
     <span class="font-hand text-2xl text-sun-300 shrink-0">💡</span>
     <p class="font-hand text-xl sm:text-2xl text-sand-100 leading-snug">${dayObj.tip}</p>
   </div>`;
@@ -642,7 +687,7 @@ function dayContent(dayObj){
 
 function renderDay(index){
   document.querySelectorAll('.day-tab').forEach((btn, i) => btn.dataset.active = (i === index) ? 'true' : 'false');
-  document.getElementById('dayContent').innerHTML = dayContent(ITINERARY[index]);
+  document.getElementById('dayContent').innerHTML = dayContent(ITINERARY[index], index);
   observeReveals();
 }
 
