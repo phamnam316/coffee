@@ -309,8 +309,8 @@
               Làng Long Thủy — nơi ở (Ngày 1–3)
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
-            <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ben+tau+An+Hai+Cu+Lao+Mai+Nha+Tuy+An" class="flex items-center justify-between text-sm font-semibold bg-sand-100 hover:bg-sun-100 rounded-xl px-4 py-3 transition-colors">
-              Bến tàu An Hải — Cù Lao Mái Nhà (Ngày 1)
+            <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ben+tau+Phuoc+Dong+An+Hai+Cu+Lao+Mai+Nha+Tuy+An" class="flex items-center justify-between text-sm font-semibold bg-sand-100 hover:bg-sun-100 rounded-xl px-4 py-3 transition-colors">
+              Bến tàu Phước Đồng — Cù Lao Mái Nhà (Ngày 1)
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
             <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ganh+Da+Dia+Tuy+An+Phu+Yen" class="flex items-center justify-between text-sm font-semibold bg-sand-100 hover:bg-sun-100 rounded-xl px-4 py-3 transition-colors">
@@ -454,9 +454,9 @@ const SPOTS = [
     keyword:"Mũi Điện Bãi Môn Phú Yên bình minh" },
 
   { name:"Cù Lao Mái Nhà", cat:"thien-nhien",
-    address:"Ngoài khơi xã An Hải, huyện Tuy An (xuất phát từ bến tàu làng chài An Hải)",
-    hours:"Cano thường chạy 7:00–15:30 — nên đặt tour/cano trước 1–2 ngày", price:"Cano 100.000 – 200.000đ / người / lượt · Chèo SUP khoảng 500.000đ / buổi / 2 người",
-    note:"Hòn đảo hoang sơ được ví như 'Robinson của Phú Yên' — nơi chèo SUP, lặn ngắm san hô, và xin trải nghiệm mò cua bắt ốc cùng ngư dân địa phương. Đảo gần như không có dịch vụ nên nhớ mang theo nước uống, đồ ăn nhẹ.",
+    address:"Ngoài khơi xã An Hải, huyện Tuy An (xuất phát từ bến tàu Phước Đồng)",
+    hours:"Tập trung 8:00, lên canô 8:30, về bờ 15:00 — nên đặt tour trước 1–2 ngày", price:"Tour trọn gói khoảng 599.000 – 799.000đ / khách tuỳ đoàn (gồm canô 2 chiều, áo phao, kính lặn, ăn trưa hải sản, HDV, 1 SUP)",
+    note:"Hòn đảo hoang sơ được ví như 'Robinson của Phú Yên' — nơi có Hồ Vô Cực, chèo SUP, lặn ngắm san hô. Đảo gần như không có dịch vụ ngoài tour nên nhớ mang theo đồ cá nhân cần thiết.",
     keyword:"Cù Lao Mái Nhà Phú Yên chèo sup mò ốc" },
 
   { name:"Vũng Rô — Di Tích Tàu Không Số", cat:"thien-nhien",
@@ -552,22 +552,24 @@ const ITINERARY = [
         {t:"18:00", d:"Có mặt tại văn phòng nhà xe Mộc Thảo, khu vực Bình Thạnh, TP.HCM để làm thủ tục lên xe."},
         {t:"19:00", d:"Xe khách Mộc Thảo xuất phát đi Tuy Hòa, dự kiến tới nơi khoảng 6:15 sáng hôm sau."}
       ]},
-      { time:"Sáng", range:"06:15 – 12:00", tone:"dawn", items:[
+      { time:"Sáng", range:"06:15 – 09:45", tone:"dawn", items:[
         {t:"06:15", d:"Xe khách Mộc Thảo tới bến xe / điểm trả khách trung tâm Tuy Hòa."},
-        {t:"06:30", d:"Bắt taxi hoặc Grab về làng chài Long Thủy, xã An Phú (~10km, khoảng 15–20 phút), nhận phòng nhanh hoặc gửi đồ tại homestay — ví dụ Long Thủy Song Ngư House, nằm ngay sát biển."},
-        {t:"06:45", d:"Ăn sáng nhanh gần homestay (hoặc mua mang theo), chuẩn bị đồ bơi và nước uống cho cả ngày ở đảo vì Cù Lao Mái Nhà gần như không có hàng quán."},
-        {t:"07:00", d:"Xe của tour Cù Lao Mái Nhà (đã đặt trước, yêu cầu đón tại Long Thủy) khởi hành ra bến tàu An Hải, huyện Tuy An (~38km, khoảng 1–1,5 giờ)."},
-        {t:"08:15", d:"Tới bến An Hải, lên cano ra đảo ngay — cano chở khách ra Cù Lao Mái Nhà chỉ chạy trong khung 8:00–9:00 nên phải bám sát giờ này, không thể trễ."},
-        {t:"08:30", d:"Bắt đầu khám phá đảo: tắm biển, lặn ngắm san hô, chèo SUP quanh các gành đá."}
+        {t:"06:30", d:"Bắt taxi hoặc Grab về làng chài Long Thủy, xã An Phú (~10km, khoảng 15–20 phút), gửi đồ nhanh tại homestay — ví dụ Long Thủy Song Ngư House, nằm ngay sát biển."},
+        {t:"06:45", d:"Ăn sáng nhanh gần homestay (hoặc mua mang theo), chuẩn bị đồ bơi."},
+        {t:"07:15", d:"Xe đưa đón của tour Cù Lao Mái Nhà (tuyến Tuy Hòa ↔ CLMN) đón tại Long Thủy, chạy ra bến tàu Phước Đồng, xã An Hải, huyện Tuy An."},
+        {t:"08:00", d:"Tập trung tại bến tàu Phước Đồng, nhận áo phao và kính lặn."},
+        {t:"08:30", d:"Lên canô ra đảo Cù Lao Mái Nhà."},
+        {t:"09:00", d:"Nhận bàn, sắp xếp đồ cá nhân tại khu nghỉ trên đảo."},
+        {t:"09:45", d:"Tham quan Hồ Vô Cực, lặn ngắm san hô cùng hướng dẫn viên."}
       ]},
-      { time:"Trưa", range:"12:00 – 15:00", tone:"midday", items:[
-        {t:"12:00", d:"Ăn trưa hải sản ngay trên đảo (thường đã gồm trong tour, hoặc đặt trước với nhà dân, tham khảo 150.000–200.000đ/suất)."},
-        {t:"13:15", d:"Nghỉ trưa trên võng nhìn ra biển, hoặc tiếp tục chèo SUP nếu còn sức."},
-        {t:"14:30", d:"Tắm tráng nước ngọt, thu dọn đồ đạc chuẩn bị lên cano về đất liền."}
+      { time:"Trưa", range:"11:45 – 15:00", tone:"midday", items:[
+        {t:"11:45", d:"Ăn trưa hải sản trên đảo (mực nướng, nghêu hấp sả, hàu nướng, tôm sú nướng, nhum nướng, cá nướng, canh chua cá biển...) và nghỉ ngơi."},
+        {t:"13:30", d:"Check-in, tắm biển, chèo SUP, chụp ảnh tại các góc sống ảo trên đảo."},
+        {t:"15:00", d:"Lên canô quay về bến tàu Phước Đồng, kết thúc phần tour trên đảo."}
       ]},
-      { time:"Chiều", range:"15:00 – 18:00", tone:"afternoon", items:[
-        {t:"15:00", d:"Cano về lại bến An Hải, xe tour đưa về lại Long Thủy."},
-        {t:"16:30", d:"Về homestay tắm rửa, nghỉ ngơi sau một ngày dài vận động ngoài biển."},
+      { time:"Chiều", range:"15:30 – 18:00", tone:"afternoon", items:[
+        {t:"15:30", d:"Xe đưa đón của tour chở về lại Long Thủy."},
+        {t:"16:15", d:"Về homestay tắm rửa, nghỉ ngơi sau một ngày dài vận động ngoài biển."},
         {t:"17:15", d:"Ra phố — trung tâm Tuy Hòa (~10km từ Long Thủy) — kịp giờ ngắm hoàng hôn tại Tháp Nghinh Phong."}
       ]},
       { time:"Tối", range:"19:00 – 21:30", tone:"night", items:[
@@ -576,7 +578,7 @@ const ITINERARY = [
         {t:"21:00", d:"Grab hoặc xe homestay đưa về lại Long Thủy nghỉ ngơi."}
       ]}
     ],
-    tip:"Cano ra Cù Lao Mái Nhà chỉ chạy trong khung 8:00–9:00 sáng, nên buổi sáng đầu tiên gần như không có thời gian dư — xuống xe là di chuyển liền, ăn sáng gọn nhẹ hoặc mang theo ăn dọc đường. Đặt tour trước 1–2 ngày và báo rõ điểm đón là homestay ở Long Thủy — đa số tour chỉ đón mặc định trong nội thành Tuy Hòa nên cần dặn trước để họ sắp xe phù hợp và kịp khung giờ cano. Buổi tối đi lại giữa Long Thủy và phố nên đặt Grab hoặc nhờ homestay hỗ trợ, vì khu vực này taxi ít chạy qua ban đêm."
+    tip:"Tour Cù Lao Mái Nhà tập trung đúng 8:00 tại bến tàu Phước Đồng và lên canô lúc 8:30, không đợi khách trễ — buổi sáng đầu tiên gần như không có thời gian dư nên xuống xe khách là di chuyển liền, ăn sáng gọn nhẹ hoặc mang theo ăn dọc đường. Giá tham khảo theo đoàn: 799.000đ/khách (đoàn 2), 699.000đ/khách (đoàn 3–6), 599.000đ/khách (đoàn 7–10), ghép đoàn khoảng 600.000đ/người — đã gồm canô 2 chiều, áo phao, kính lặn, ăn trưa hải sản, hướng dẫn viên kiêm chụp ảnh và 1 SUP tắm biển. Đặt tour trước 1–2 ngày, báo rõ điểm đón là homestay ở Long Thủy để họ sắp xe đưa đón phù hợp và kịp khung giờ canô."
   },
   { day:"Ngày 2", title:"Chợ Cá Bình Minh — Cung Đường Di Sản Bắc Tuy An",
     blocks:[
