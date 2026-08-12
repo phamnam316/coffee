@@ -76,6 +76,11 @@
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
+  .polaroid-scroll {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+
   .polaroid-tape::before {
     content: '';
     position: absolute;
@@ -661,6 +666,14 @@ const HIGHLIGHTS = [
 
 const POLAROID_TILTS = ['-rotate-3','rotate-2','-rotate-2','rotate-3','-rotate-1','rotate-1'];
 
+function scrollPolaroids(btn, direction){
+  const scroller = btn.parentElement.querySelector('.polaroid-scroll');
+  if (!scroller) return;
+  const card = scroller.querySelector('a');
+  const step = card ? card.getBoundingClientRect().width + 24 : 260;
+  scroller.scrollBy({ left: direction * step, behavior: 'smooth' });
+}
+
 function polaroidCard(spot, i){
   const tilt = POLAROID_TILTS[i % POLAROID_TILTS.length];
   return `
@@ -700,9 +713,19 @@ function dayContent(dayObj, dayIndex){
   ${highlights.length ? `
   <div class="reveal mb-10">
     <p class="font-hand text-3xl sm:text-4xl text-sun-300 mb-1">📸 Note lại mấy chỗ này đi, đừng lướt qua!</p>
-    <p class="text-xs font-semibold text-sand-100/50 mb-4">Vuốt ngang để xem hết · Bấm ảnh mở Google Maps</p>
-    <div class="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pt-4 pb-6 -mx-5 px-5 sm:-mx-8 sm:px-8">
-      ${highlights.map(polaroidCard).join('')}
+    <p class="text-xs font-semibold text-sand-100/50 mb-4">Vuốt ngang hoặc bấm mũi tên để xem hết · Bấm ảnh mở Google Maps</p>
+    <div class="relative">
+      <div class="polaroid-scroll flex gap-6 overflow-x-auto snap-x snap-proximity scrollbar-hide pt-4 pb-6 -mx-5 px-5 sm:-mx-8 sm:px-8">
+        ${highlights.map(polaroidCard).join('')}
+      </div>
+      <button type="button" aria-label="Xem ảnh trước" onclick="scrollPolaroids(this, -1)"
+        class="flex absolute left-0 sm:-left-2 top-[45%] -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-ocean-950/85 hover:bg-ocean-950 text-sand-50 items-center justify-center shadow-lg backdrop-blur transition-colors z-20">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" aria-label="Xem ảnh tiếp" onclick="scrollPolaroids(this, 1)"
+        class="flex absolute right-0 sm:-right-2 top-[45%] -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-ocean-950/85 hover:bg-ocean-950 text-sand-50 items-center justify-center shadow-lg backdrop-blur transition-colors z-20">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
     </div>
   </div>` : ''}
   <div class="grid md:grid-cols-2 gap-x-10 gap-y-2">
